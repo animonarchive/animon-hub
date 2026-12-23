@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Animon Hub | Home</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        .animated-gradient {
+            background-size: 200% 200%;
+            animation: gradient-animation 4s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .text-atk { color: #e63946; }
+        .text-spatk { color: #7e22ce; }
+        .text-def { color: #2a9d8f; }
+        .text-spdef { color: #f97316; }
+        .text-spd { color: #1d4ed8; }
+        .text-hp { color: #e6007e; }
+        .bg-atk { background-color: #e63946; }
+        .bg-spatk { background-color: #7e22ce; }
+        .bg-def { background-color: #2a9d8f; }
+        .bg-spdef { background-color: #f97316; }
+        .bg-spd { background-color: #1d4ed8; }
+        .bg-hp { background-color: #e6007e; }
+
+        /* ---------- Sidebar overlay override (important) ---------- */
+        #animonSidebar {
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            height: 100% !important;
+            width: 24rem !important;
+            max-width: 90% !important;
+            background: rgba(17, 24, 39, 0.95) !important;
+            box-shadow: -12px 0 40px rgba(2,6,23,0.6) !important;
+            z-index: 9999 !important;
+            padding: 1.5rem !important;
+            overflow-y: auto !important; /* sidebar scroll only */
+            transform: translateX(100%) !important; /* hidden off-screen by default */
+            transition: transform 0.45s cubic-bezier(.2,.9,.2,1) !important;
+            -webkit-overflow-scrolling: touch;
+            border-left: 1px solid rgba(63, 63, 70, 0.6) !important;
+        }
+        #animonSidebar.open {
+            transform: translateX(0) !important;
+        }
+        #animonSidebar * { pointer-events: auto; }
+        #closeSidebarBtn { cursor: pointer; }
+
+        /* Make the radar chart area not create its own scrollbar: give it a fixed height, let sidebar handle scroll */
+        .stats-chart-container {
+            height: 260px;
+            min-height: 200px;
+            max-height: 320px;
+        }
+        #statsRadarChart {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        /* Signature at top-left */
+        .signature {
+            position: fixed;
+            top: 10px;
+            left: 12px;
+            z-index: 10000;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: rgba(203,213,225,0.85);
+            pointer-events: none; /* prevents accidentally catching clicks */
+        }
+
+        @media (max-width: 420px) {
+            #animonSidebar { width: 100% !important; }
+        }
+        /* ----------------------------------------------------------- */
+
+        :root {
+            color-scheme: dark;
+            --hub-bg: #0B1220;
+            --hub-secondary: #111C2E;
+            --hub-card: #172438;
+            --hub-blue: #3B82F6;
+            --hub-blue-light: #60A5FA;
+            --hub-text: #F1F5F9;
+            --hub-muted: #94A3B8;
+            --hub-border: #26364C;
+        }
+
+        body {
+            background: var(--hub-bg);
+            color: var(--hub-text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        main {
+            padding: 0 1.5rem 3rem !important;
+        }
+
+        main > div {
+            max-width: 1440px !important;
+        }
+
+        .hub-header {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--hub-border);
+            margin-bottom: 2rem;
+        }
+
+        .hub-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--hub-text);
+            text-decoration: none;
+        }
+
+        .hub-brand-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.14);
+            color: var(--hub-blue-light);
+        }
+
+        .hub-brand-mark svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .hub-brand-copy {
+            display: grid;
+            gap: 1px;
+        }
+
+        .hub-brand-copy strong {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+        }
+
+        .hub-brand-copy small {
+            color: var(--hub-muted);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+        }
+
+        .hub-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hub-nav-link {
+            padding: 0.65rem 0.85rem;
+            color: var(--hub-blue-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        #matchupsBtn {
+            margin: 0 !important;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 9px !important;
+            background: var(--hub-blue) !important;
+            color: white !important;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+        }
+
+        #matchupsBtn:hover {
+            background: #2563EB !important;
+        }
+
+        .hub-page-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .hub-eyebrow {
+            margin: 0 0 0.35rem;
+            color: var(--hub-blue-light);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .hub-page-heading h1,
+        #matchupsView h2 {
+            margin: 0;
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+        }
+
+        .hub-page-heading p:last-child {
+            margin: 0.4rem 0 0;
+            color: var(--hub-muted);
+            font-size: 0.92rem;
+        }
+
+        .hub-record-label {
+            flex: 0 0 auto;
+            padding: 0.45rem 0.7rem;
+            border: 1px solid var(--hub-border);
+            border-radius: 8px;
+            background: var(--hub-secondary);
+            color: var(--hub-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        #controlPanel,
+        #matchupsView > div {
+            border: 1px solid var(--hub-border) !important;
+            border-radius: 12px !important;
+            background: var(--hub-secondary) !important;
+            box-shadow: 0 14px 36px rgba(2, 8, 23, 0.2) !important;
+            backdrop-filter: none !important;
+        }
+
+        #controlPanel {
+            padding: 1rem !important;
+            gap: 0 !important;
+            margin-bottom: 1rem !important;
+        }
+
+        #controlPanel > div:first-child {
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 0.8rem;
+        }
+
+        #searchInput {
+            min-height: 46px;
+            padding-left: 2.8rem !important;
+            border: 1px solid var(--hub-border) !important;
+            border-radius: 9px !important;
+            background-color: var(--hub-bg) !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' d='m21 21-4.35-4.35m1.85-5.15a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'/%3E%3C/svg%3E");
+            background-position: 0.9rem center;
+            background-repeat: no-repeat;
+            background-size: 18px;
+            color: var(--hub-text) !important;
+        }
+
+        #searchInput::placeholder {
+            color: #74849A !important;
+        }
+
+        #filter-types,
+        #filter-location,
+        #filter-tvsGiven,
+        #sortStats {
+            min-height: 42px;
+            border: 1px solid var(--hub-border) !important;
+            border-radius: 8px !important;
+            background-color: var(--hub-card) !important;
+            color: var(--hub-text) !important;
+        }
+
+        #controlPanel label {
+            color: var(--hub-muted) !important;
+            font-size: 0.68rem !important;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        #tableContainer {
+            border: 1px solid var(--hub-border) !important;
+            border-radius: 12px !important;
+            background: var(--hub-secondary) !important;
+            box-shadow: 0 14px 36px rgba(2, 8, 23, 0.18) !important;
+        }
+
+        #tableContainer table {
+            min-width: 1080px;
+        }
+
+        #tableContainer thead {
+            background: var(--hub-card) !important;
+        }
+
+        #tableContainer th {
+            padding-top: 0.9rem !important;
+            padding-bottom: 0.9rem !important;
+            border-bottom: 1px solid var(--hub-border);
+            color: var(--hub-muted) !important;
+            font-size: 0.67rem !important;
+            letter-spacing: 0.09em;
+        }
+
+        #tableContainer th#sort-ref {
+            color: var(--hub-blue-light) !important;
+        }
+
+        #animonTableBody {
+            color: var(--hub-text);
+        }
+
+        #animonTableBody tr {
+            border-color: rgba(38, 54, 76, 0.72) !important;
+        }
+
+        #animonTableBody tr:hover {
+            background: rgba(59, 130, 246, 0.08) !important;
+        }
+
+        #animonTableBody td {
+            padding-top: 0.78rem !important;
+            padding-bottom: 0.78rem !important;
+        }
+
+        #animonTableBody td:nth-child(2) {
+            color: var(--hub-text) !important;
+            font-weight: 600;
+        }
+
+        .scrollbar-hide {
+            scrollbar-width: thin;
+            scrollbar-color: #40536D var(--hub-secondary);
+            -ms-overflow-style: auto;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: block;
+            height: 8px;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar-thumb {
+            border-radius: 8px;
+            background: #40536D;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar-track {
+            background: var(--hub-secondary);
+        }
+
+        #animonSidebar {
+            width: min(27rem, 94vw) !important;
+            padding: 1.5rem !important;
+            border-left: 1px solid var(--hub-border) !important;
+            background: var(--hub-secondary) !important;
+            box-shadow: -18px 0 50px rgba(2, 8, 23, 0.55) !important;
+        }
+
+        #animonSidebar > div:first-child {
+            border-color: var(--hub-border) !important;
+        }
+
+        #animonSidebar h2 {
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        #sidebarName {
+            color: var(--hub-blue-light) !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem !important;
+            overflow-wrap: anywhere;
+        }
+
+        #sidebarRef {
+            color: var(--hub-muted) !important;
+            font-size: 0.85rem !important;
+        }
+
+        #sidebarContent > div:not(:first-child) {
+            border: 1px solid var(--hub-border) !important;
+            border-radius: 10px !important;
+            background: var(--hub-card) !important;
+            box-shadow: none !important;
+        }
+
+        #sidebarContent h4 {
+            color: var(--hub-text) !important;
+        }
+
+        .stats-chart-container {
+            height: 280px;
+        }
+
+        #matchupsView > div:first-child {
+            min-height: 76px;
+            gap: 1rem;
+            border-radius: 12px !important;
+        }
+
+        #backBtn {
+            flex: 0 0 auto;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 9px !important;
+            background: var(--hub-blue) !important;
+        }
+
+        #matchupsView > div:nth-child(2) {
+            padding: 1.5rem !important;
+        }
+
+        #matchupsView h3 {
+            color: var(--hub-text) !important;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        #modeToggle {
+            border: 1px solid var(--hub-border);
+            background: var(--hub-bg) !important;
+        }
+
+        #leftBox,
+        #rightBox {
+            min-height: 150px;
+            border: 1px solid var(--hub-border) !important;
+            border-radius: 10px !important;
+            background: var(--hub-card) !important;
+        }
+
+        #leftHeading,
+        #rightHeading {
+            color: var(--hub-blue-light) !important;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        #weakAgainst,
+        #strongAgainst {
+            row-gap: 1rem;
+            padding: 0.5rem 0.25rem;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--hub-blue-light);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                padding: 0 0.9rem 2rem !important;
+            }
+
+            .hub-header {
+                min-height: 70px;
+                margin-bottom: 1.5rem;
+            }
+
+            .hub-nav {
+                gap: 0.3rem;
+            }
+
+            .hub-nav-link {
+                display: none;
+            }
+
+            #matchupsBtn {
+                padding: 0.55rem 0.7rem !important;
+                font-size: 0.78rem !important;
+            }
+
+            .hub-page-heading {
+                align-items: flex-start;
+            }
+
+            .hub-page-heading p:last-child {
+                max-width: 32rem;
+                font-size: 0.84rem;
+                line-height: 1.5;
+            }
+
+            .hub-record-label {
+                display: none;
+            }
+
+            #controlPanel {
+                padding: 0.85rem !important;
+            }
+
+            #controlPanel > div:first-child > div {
+                justify-content: flex-start;
+                gap: 0.55rem;
+                width: 100%;
+            }
+
+            #controlPanel > div:first-child > div > div {
+                flex: 1 1 145px;
+            }
+
+            #matchupsView > div:first-child {
+                align-items: flex-start;
+                flex-direction: column-reverse;
+            }
+
+            #matchupsView h2 {
+                font-size: 1.55rem;
+                text-align: left;
+            }
+
+            #backBtn {
+                width: 100%;
+            }
+
+            #matchupsView > div:nth-child(2) {
+                padding: 1rem !important;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hub-brand-copy strong {
+                font-size: 1rem;
+            }
+
+            .hub-brand-mark {
+                width: 36px;
+                height: 36px;
+            }
+
+            #matchupsBtn {
+                font-size: 0.72rem !important;
+            }
+
+            #animonSidebar {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .hub-view.hidden {
+            display: none !important;
+        }
+
+        .hub-nav {
+            gap: 0.15rem;
+        }
+
+        button.hub-nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.7rem 0.72rem;
+            border: 0;
+            background: transparent;
+            color: var(--hub-muted);
+            cursor: pointer;
+            font: 600 0.84rem 'Inter', sans-serif;
+            white-space: nowrap;
+            box-shadow: none;
+        }
+
+        button.hub-nav-link:hover,
+        button.hub-nav-link.is-active {
+            background: transparent;
+            color: var(--hub-text);
+        }
+
+        button.hub-nav-link.is-active::after {
+            position: absolute;
+            right: 0.72rem;
+            bottom: 0.25rem;
+            left: 0.72rem;
+            height: 2px;
+            background: var(--hub-blue);
+            content: "";
+        }
+
+        #matchupsBtn {
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            color: var(--hub-muted) !important;
+            box-shadow: none !important;
+        }
+
+        #matchupsBtn:hover,
+        #matchupsBtn.is-active {
+            background: transparent !important;
+            color: var(--hub-text) !important;
+        }
+
+        #matchupsBtn.is-active::after {
+            background: var(--hub-blue);
+        }
+
+        .home-view {
+            padding-top: 1.25rem;
+        }
+
+        .home-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+            align-items: end;
+            gap: clamp(2rem, 7vw, 7rem);
+            padding: clamp(1.5rem, 5vw, 4rem) 0 2.8rem;
+            border-bottom: 1px solid var(--hub-border);
+        }
+
+        .home-copy h1 {
+            margin: 0;
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.07em;
+            line-height: 0.98;
+        }
+
+        .home-copy h1 span {
+            color: var(--hub-blue-light);
+        }
+
+        .home-description {
+            max-width: 39rem;
+            margin: 1.2rem 0 0;
+            color: var(--hub-muted);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .home-search-block {
+            position: relative;
+            padding-bottom: 0.4rem;
+        }
+
+        .home-search-block > label {
+            display: block;
+            margin-bottom: 0.65rem;
+            color: var(--hub-text);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .home-search-wrap {
+            position: relative;
+        }
+
+        #homeSearchInput {
+            width: 100%;
+            min-height: 58px;
+            padding: 0 5.2rem 0 1rem;
+            border: 1px solid #3D5472;
+            border-radius: 8px;
+            background: var(--hub-secondary);
+            color: var(--hub-text);
+            font: 500 0.92rem 'Inter', sans-serif;
+        }
+
+        #homeSearchInput::placeholder {
+            color: #78899F;
+        }
+
+        .home-search-hint {
+            position: absolute;
+            top: 50%;
+            right: 0.8rem;
+            padding: 0.3rem 0.48rem;
+            transform: translateY(-50%);
+            border: 1px solid var(--hub-border);
+            border-radius: 5px;
+            color: var(--hub-muted);
+            font-size: 0.68rem;
+        }
+
+        .search-help {
+            margin: 0.7rem 0 0;
+            color: #718198;
+            font-size: 0.73rem;
+        }
+
+        .data-load-error {
+            margin: 1rem 0;
+            padding: 1rem 1.2rem;
+            border: 1px solid #8B4A55;
+            background: #281C27;
+            color: #F1D5D8;
+        }
+
+        .data-load-error p {
+            margin: 0.4rem 0 0;
+            color: #D6B8BC;
+            font-size: 0.85rem;
+        }
+
+        .home-search-results {
+            position: absolute;
+            z-index: 20;
+            top: calc(100% - 1.1rem);
+            right: 0;
+            left: 0;
+            max-height: 19rem;
+            overflow-y: auto;
+            border: 1px solid var(--hub-border);
+            border-radius: 8px;
+            background: var(--hub-secondary);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .home-search-result {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.75rem 0.9rem;
+            border: 0;
+            border-bottom: 1px solid rgba(38, 54, 76, 0.75);
+            background: transparent;
+            color: var(--hub-text);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .home-search-result:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .home-search-result strong {
+            display: block;
+            font-size: 0.85rem;
+        }
+
+        .home-search-result small {
+            display: block;
+            margin-top: 0.2rem;
+            color: var(--hub-muted);
+            font-size: 0.7rem;
+        }
+
+        .home-search-result > span:last-child {
+            flex: 0 0 auto;
+            color: var(--hub-blue-light);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .home-search-empty {
+            padding: 0.9rem;
+            color: var(--hub-muted);
+            font-size: 0.82rem;
+        }
+
+        .home-overview {
+            display: flex;
+            align-items: center;
+            gap: clamp(1.25rem, 4vw, 3.5rem);
+            padding: 1.35rem 0;
+            border-bottom: 1px solid var(--hub-border);
+        }
+
+        .home-overview > div {
+            display: grid;
+            gap: 0.15rem;
+        }
+
+        .home-overview strong {
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.45rem;
+            line-height: 1;
+        }
+
+        .home-overview span {
+            color: var(--hub-muted);
+            font-size: 0.73rem;
+        }
+
+        .home-overview > p {
+            margin: 0 0 0 auto;
+            color: #718198;
+            font-size: 0.72rem;
+            text-align: right;
+        }
+
+        .home-explore {
+            display: grid;
+            grid-template-columns: minmax(180px, 0.75fr) minmax(0, 1.8fr);
+            gap: clamp(1.5rem, 5vw, 5rem);
+            padding: 2.5rem 0 1.5rem;
+        }
+
+        .section-intro h2,
+        .section-page-header h1,
+        .type-matrix-section h2 {
+            margin: 0;
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            letter-spacing: -0.05em;
+        }
+
+        .home-link-list {
+            border-top: 1px solid var(--hub-border);
+        }
+
+        .home-link {
+            display: grid;
+            width: 100%;
+            grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.95rem 0.4rem;
+            border: 0;
+            border-bottom: 1px solid var(--hub-border);
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .home-link:hover {
+            background: rgba(59, 130, 246, 0.045);
+        }
+
+        .home-link-index {
+            color: #64758C;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+        }
+
+        .home-link strong {
+            display: block;
+            color: var(--hub-text);
+            font-size: 0.95rem;
+        }
+
+        .home-link small {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--hub-muted);
+            font-size: 0.77rem;
+        }
+
+        .home-link-arrow {
+            color: var(--hub-blue-light);
+            font-size: 1.1rem;
+            text-align: right;
+        }
+
+        .home-data-note {
+            margin: 0.75rem 0 0;
+            padding: 0.9rem 0;
+            border-top: 1px solid var(--hub-border);
+            color: #718198;
+            font-size: 0.73rem;
+        }
+
+        .section-page-header {
+            padding: 1.3rem 0 1.8rem;
+            border-bottom: 1px solid var(--hub-border);
+        }
+
+        .section-page-header > p:last-child {
+            margin: 0.55rem 0 0;
+            color: var(--hub-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .data-view-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.25rem 0 0.8rem;
+        }
+
+        .data-view-toolbar p {
+            margin: 0;
+            color: var(--hub-muted);
+            font-size: 0.8rem;
+        }
+
+        .data-view-toolbar p strong {
+            color: var(--hub-text);
+        }
+
+        .view-switch {
+            display: flex;
+            gap: 0.25rem;
+            padding: 0.2rem;
+            border: 1px solid var(--hub-border);
+            border-radius: 6px;
+            background: var(--hub-secondary);
+        }
+
+        .view-switch button {
+            padding: 0.4rem 0.7rem;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--hub-muted);
+            cursor: pointer;
+            font: 600 0.74rem 'Inter', sans-serif;
+        }
+
+        .view-switch button.is-selected {
+            background: #243650;
+            color: var(--hub-text);
+        }
+
+        #animonCards {
+            flex: 1 1 100%;
+        }
+
+        .animon-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            align-content: start;
+            gap: 1rem;
+        }
+
+        .animon-card {
+            overflow: hidden;
+            border: 1px solid var(--hub-border);
+            border-radius: 8px;
+            background: #121E30;
+            cursor: pointer;
+        }
+
+        .animon-card:hover {
+            border-color: #3D5A80;
+            background: #15243A;
+        }
+
+        .animon-art-placeholder {
+            display: grid;
+            min-height: 145px;
+            place-content: center;
+            gap: 0.35rem;
+            border-bottom: 1px dashed #344760;
+            background-color: #101A2A;
+            color: #73839A;
+            text-align: center;
+        }
+
+        .animon-art-placeholder strong {
+            color: #9AABC0;
+            font-size: 0.67rem;
+            letter-spacing: 0.12em;
+        }
+
+        .animon-art-placeholder span {
+            font-size: 0.7rem;
+        }
+
+        .data-image-slot img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 260px;
+            height: auto;
+            margin: auto;
+            object-fit: contain;
+        }
+
+        .animon-card-body {
+            padding: 0.9rem;
+        }
+
+        .animon-card-ref {
+            color: var(--hub-blue-light);
+            font-size: 0.69rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+        }
+
+        .animon-card h2 {
+            margin: 0.28rem 0 0.65rem;
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: -0.025em;
+        }
+
+        .animon-card-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .animon-card-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid var(--hub-border);
+            color: var(--hub-muted);
+            font-size: 0.71rem;
+        }
+
+        .animon-card-stats strong {
+            color: var(--hub-text);
+        }
+
+        .sidebar-art-placeholder {
+            display: grid;
+            min-height: 145px;
+            place-content: center;
+            margin-bottom: 1rem;
+            border: 1px dashed #40536D;
+            border-radius: 8px;
+            background: #101A2A;
+            color: #A2B0C2;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .sidebar-art-placeholder span {
+            margin-top: 0.35rem;
+            color: #718198;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 400;
+        }
+
+        .directory-layout {
+            display: grid;
+            grid-template-columns: minmax(230px, 0.65fr) minmax(0, 1.65fr);
+            gap: clamp(1.5rem, 4vw, 4rem);
+            padding: 1.8rem 0 2rem;
+        }
+
+        .directory-index h2 {
+            margin: 0 0 0.8rem;
+            color: var(--hub-muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .directory-list {
+            border-top: 1px solid var(--hub-border);
+        }
+
+        .directory-entry {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            padding: 0.75rem 0.1rem;
+            border: 0;
+            border-bottom: 1px solid var(--hub-border);
+            background: transparent;
+            color: var(--hub-text);
+            cursor: pointer;
+            font: 600 0.85rem 'Inter', sans-serif;
+            text-align: left;
+        }
+
+        .directory-entry:hover,
+        .directory-entry.is-selected {
+            color: var(--hub-blue-light);
+        }
+
+        .directory-entry-count {
+            color: var(--hub-muted);
+            font-size: 0.69rem;
+            font-weight: 500;
+        }
+
+        .directory-detail {
+            min-width: 0;
+            padding: 0.3rem 0 1rem clamp(0rem, 2vw, 1.5rem);
+            border-left: 1px solid var(--hub-border);
+        }
+
+        .directory-image-placeholder {
+            display: grid;
+            min-height: 145px;
+            place-content: center;
+            gap: 0.35rem;
+            margin: 1.2rem 0;
+            border: 1px dashed #40536D;
+            background: #101A2A;
+            color: #8292A7;
+            font-size: 0.78rem;
+            text-align: center;
+        }
+
+        .directory-image-placeholder span {
+            color: #64758C;
+            font-size: 0.69rem;
+        }
+
+        .directory-detail h2 {
+            margin: 0;
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+            letter-spacing: -0.05em;
+        }
+
+        .directory-detail-lede,
+        .empty-data-note {
+            color: var(--hub-muted);
+            font-size: 0.84rem;
+            line-height: 1.65;
+        }
+
+        .directory-detail h3 {
+            margin: 1.8rem 0 0.7rem;
+            color: #CAD5E3;
+            font-size: 0.75rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .linked-animon-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.35rem 1rem;
+        }
+
+        .linked-animon {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.8rem;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid rgba(38, 54, 76, 0.75);
+            color: var(--hub-text);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .linked-animon:hover {
+            color: var(--hub-blue-light);
+        }
+
+        .linked-animon small {
+            flex: 0 0 auto;
+            color: var(--hub-muted);
+            font-size: 0.68rem;
+        }
+
+        .map-placeholder {
+            display: grid;
+            min-height: 150px;
+            place-content: center;
+            margin-top: 1.5rem;
+            border: 1px dashed #40536D;
+            background: #101A2A;
+            color: #8292A7;
+            font-size: 0.78rem;
+            text-align: center;
+        }
+
+        .map-placeholder span {
+            margin-top: 0.3rem;
+            color: #64758C;
+            font-size: 0.69rem;
+        }
+
+        .unknown-matchup-note {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--hub-border);
+            background: #101A2A;
+            color: var(--hub-muted);
+            font-size: 0.8rem;
+        }
+
+        .unknown-matchup-note strong {
+            display: block;
+            margin-bottom: 0.55rem;
+            color: #CAD5E3;
+        }
+
+        .unknown-matchup-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .unknown-matchup-types span {
+            padding: 0.25rem 0.55rem;
+            border: 1px dashed #64758C;
+            border-radius: 999px;
+            color: #CBD5E1;
+            font-size: 0.72rem;
+        }
+
+        .item-property-list {
+            display: grid;
+            grid-template-columns: minmax(105px, 0.35fr) minmax(0, 1fr);
+            max-width: 34rem;
+            margin-top: 1.4rem;
+            border-top: 1px solid var(--hub-border);
+        }
+
+        .item-property-list dt,
+        .item-property-list dd {
+            margin: 0;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--hub-border);
+            font-size: 0.78rem;
+        }
+
+        .item-property-list dt {
+            color: var(--hub-muted);
+        }
+
+        .item-property-list dd {
+            color: #77889D;
+        }
+
+        .planned-tools {
+            padding: 1rem 0 2rem;
+        }
+
+        .planned-tools article {
+            display: grid;
+            grid-template-columns: 3rem minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.35rem 0;
+            border-bottom: 1px solid var(--hub-border);
+        }
+
+        .planned-number {
+            color: #62738A;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .planned-tools h2 {
+            margin: 0;
+            color: var(--hub-text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+        }
+
+        .planned-tools p {
+            margin: 0.3rem 0;
+            color: var(--hub-blue-light);
+            font-size: 0.75rem;
+        }
+
+        .planned-tools small {
+            color: var(--hub-muted);
+            font-size: 0.75rem;
+        }
+
+        .planned-status {
+            color: var(--hub-muted);
+            font-size: 0.69rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .type-matrix-section {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--hub-border);
+        }
+
+        .type-matrix-section .section-intro > p:last-child {
+            margin: 0.45rem 0 0;
+            color: var(--hub-muted);
+            font-size: 0.82rem;
+        }
+
+        .matrix-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            margin: 1.25rem 0 0.65rem;
+        }
+
+        .matrix-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--hub-muted);
+            font-size: 0.7rem;
+        }
+
+        .matrix-swatch {
+            width: 0.72rem;
+            height: 0.72rem;
+            border: 1px solid #40536D;
+            border-radius: 2px;
+        }
+
+        .matrix-swatch.known-strong { background: rgba(59, 130, 246, 0.5); }
+        .matrix-swatch.known-neutral { background: #26364C; }
+        .matrix-swatch.known-weak { background: rgba(148, 163, 184, 0.18); }
+        .matrix-swatch.unknown-value { background: transparent; border-style: dashed; }
+
+        .matrix-caveat {
+            margin: 0 0 0.85rem;
+            color: #8493A7;
+            font-size: 0.74rem;
+            line-height: 1.5;
+        }
+
+        .type-matrix-wrap {
+            overflow: auto;
+            border: 1px solid var(--hub-border);
+            background: #101A2A;
+            scrollbar-color: #40536D #101A2A;
+        }
+
+        .type-matrix {
+            width: 100%;
+            min-width: 1080px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .type-matrix th,
+        .type-matrix td {
+            width: 49px;
+            height: 43px;
+            padding: 0.25rem;
+            border-right: 1px solid rgba(38, 54, 76, 0.72);
+            border-bottom: 1px solid rgba(38, 54, 76, 0.72);
+            color: #B8C5D6;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        .type-matrix thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #1A2A40;
+            color: #DCE7F4;
+            font-size: 0.65rem;
+            font-weight: 700;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            height: 104px;
+            white-space: nowrap;
+        }
+
+        .type-matrix thead th:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 4;
+            width: 142px;
+            background: #1A2A40;
+            font-size: 0.63rem;
+            writing-mode: horizontal-tb;
+            transform: none;
+        }
+
+        .type-matrix tbody th {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            width: 142px;
+            background: #172438;
+            color: #DCE7F4;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .type-matrix td.known-strong {
+            background: rgba(59, 130, 246, 0.25);
+            color: #BFDBFE;
+        }
+
+        .type-matrix td.known-neutral {
+            background: rgba(38, 54, 76, 0.55);
+            color: #A8B6C8;
+        }
+
+        .type-matrix td.known-weak {
+            background: rgba(148, 163, 184, 0.1);
+            color: #94A3B8;
+        }
+
+        .type-matrix td.known-immune {
+            background: rgba(15, 23, 42, 0.85);
+            color: #7F91A9;
+        }
+
+        .type-matrix td.unknown-value {
+            background: #0F1928;
+            color: #607087;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            padding: 1rem;
+            color: var(--hub-muted);
+            font-size: 0.82rem;
+        }
+
+        .detail-item-link {
+            padding: 0.35rem 0.55rem;
+            border: 1px solid #354B66;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--hub-blue-light);
+            cursor: pointer;
+            font: 600 0.72rem 'Inter', sans-serif;
+        }
+
+        .detail-item-link:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .home-search-results[hidden] {
+            display: none !important;
+        }
+
+        button.hub-nav-link:focus-visible,
+        .home-link:focus-visible,
+        .directory-entry:focus-visible,
+        .linked-animon:focus-visible,
+        .animon-card:focus-visible,
+        .detail-item-link:focus-visible {
+            outline: 2px solid var(--hub-blue-light);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .hub-header {
+                height: auto;
+                flex-wrap: wrap;
+                gap: 0.2rem;
+                padding: 0.9rem 0 0;
+            }
+
+            .hub-nav {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                scrollbar-width: thin;
+                scrollbar-color: #40536D transparent;
+            }
+
+            button.hub-nav-link {
+                padding: 0.65rem 0.62rem 0.8rem;
+                font-size: 0.77rem;
+            }
+
+            button.hub-nav-link.is-active::after {
+                right: 0.62rem;
+                bottom: 0.3rem;
+                left: 0.62rem;
+            }
+
+            .home-intro {
+                grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .home-intro {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+                padding: 1.5rem 0 1.7rem;
+            }
+
+            .home-copy h1 {
+                font-size: clamp(2.5rem, 11vw, 4rem);
+            }
+
+            .home-overview {
+                flex-wrap: wrap;
+                gap: 1rem 1.5rem;
+            }
+
+            .home-overview > p {
+                flex: 1 0 100%;
+                margin: 0;
+                text-align: left;
+            }
+
+            .home-explore {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding-top: 1.8rem;
+            }
+
+            .section-intro h2 {
+                font-size: 1.55rem;
+            }
+
+            .directory-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .directory-list {
+                display: flex;
+                gap: 0.45rem;
+                overflow-x: auto;
+                border: 0;
+                padding-bottom: 0.55rem;
+            }
+
+            .directory-entry {
+                width: auto;
+                flex: 0 0 auto;
+                gap: 0.55rem;
+                padding: 0.55rem 0.7rem;
+                border: 1px solid var(--hub-border);
+                border-radius: 5px;
+                font-size: 0.76rem;
+            }
+
+            .directory-detail {
+                padding: 1.2rem 0 0;
+                border-top: 1px solid var(--hub-border);
+                border-left: 0;
+            }
+
+            .animon-card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+                gap: 0.7rem;
+            }
+
+            .animon-art-placeholder {
+                min-height: 120px;
+            }
+
+            .planned-tools article {
+                grid-template-columns: 2rem minmax(0, 1fr);
+                gap: 0.7rem;
+            }
+
+            .planned-status {
+                grid-column: 2;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .home-link {
+                grid-template-columns: 1.8rem minmax(0, 1fr) 1rem;
+                gap: 0.45rem;
+            }
+
+            .home-link small {
+                line-height: 1.4;
+            }
+
+            .animon-card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <main class="flex-grow">
+        <div class="max-w-7xl mx-auto relative">
+            <header class="hub-header">
+                <a class="hub-brand" href="#homeView" data-view="homeView" aria-label="Animon Hub home">
+                    <span class="hub-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.75 20 7.3v9.4l-8 4.55-8-4.55V7.3l8-4.55Z" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="m8.2 12.2 2.4 2.4 5.3-5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="hub-brand-copy">
+                        <strong>Animon Hub</strong>
+                        <small>GAME DATABASE</small>
+                    </span>
+                </a>
+                <nav class="hub-nav" aria-label="Main navigation">
+                    <button class="hub-nav-link is-active" type="button" data-view="homeView" aria-current="page">Home</button>
+                    <button class="hub-nav-link" type="button" data-view="mainView">Animon</button>
+                    <button class="hub-nav-link" type="button" data-view="locationsView">Locations</button>
+                    <button class="hub-nav-link" type="button" data-view="itemsView">Items</button>
+                    <button id="matchupsBtn" class="hub-nav-link" type="button" data-view="matchupsView">Type Chart</button>
+                    <button class="hub-nav-link" type="button" data-view="toolsView">Tools</button>
+                </nav>
+            </header>
+            <div id="dataLoadError" class="data-load-error" role="alert" hidden>
+                <strong>Animon Hub data could not be loaded.</strong>
+                <p data-load-error-detail></p>
+            </div>
+
+            <section id="homeView" class="hub-view home-view">
+                <div class="home-intro">
+                    <div class="home-copy">
+                        <p class="hub-eyebrow">An unofficial game companion</p>
+                        <h1>Everything Animon,<br><span>all in one place.</span></h1>
+                        <p class="home-description">Look up recorded Animon, places, items, and type matchups. Browse what is known, and see clearly where information is still missing.</p>
+                    </div>
+                    <div class="home-search-block">
+                        <label for="homeSearchInput">Search the hub</label>
+                        <div class="home-search-wrap">
+                            <input id="homeSearchInput" type="search" autocomplete="off" placeholder="Search Animon, locations, or items..." aria-label="Search Animon Hub">
+                            <span class="home-search-hint">Search</span>
+                        </div>
+                        <div id="homeSearchResults" class="home-search-results" role="listbox" aria-label="Search results" hidden></div>
+                        <p class="search-help">Search results use the information currently in the hub's data files.</p>
+                    </div>
+                </div>
+
+                <div class="home-overview" aria-label="Database overview">
+                    <div><strong id="homeAnimonCount">0</strong><span>Animon records</span></div>
+                    <div><strong id="homeLocationCount">0</strong><span>Recorded locations</span></div>
+                    <div><strong id="homeItemCount">0</strong><span>Recorded items</span></div>
+                    <p>Counts come from the records already in this hub.</p>
+                </div>
+
+                <div class="home-explore">
+                    <div class="section-intro">
+                        <p class="hub-eyebrow">Browse the guide</p>
+                        <h2>Choose where to start</h2>
+                    </div>
+                    <div class="home-link-list">
+                        <button class="home-link home-link-primary" type="button" data-view="mainView">
+                            <span class="home-link-index">01</span>
+                            <span><strong>Animon</strong><small>Search the detailed table or browse visual entries.</small></span>
+                            <span class="home-link-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button class="home-link" type="button" data-view="locationsView">
+                            <span class="home-link-index">02</span>
+                            <span><strong>Locations</strong><small>See places associated with recorded Animon.</small></span>
+                            <span class="home-link-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button class="home-link" type="button" data-view="itemsView">
+                            <span class="home-link-index">03</span>
+                            <span><strong>Items</strong><small>Browse item names found in drop records.</small></span>
+                            <span class="home-link-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button class="home-link" type="button" data-view="matchupsView">
+                            <span class="home-link-index">04</span>
+                            <span><strong>Type Chart</strong><small>Compare types with the calculator and chart.</small></span>
+                            <span class="home-link-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button class="home-link" type="button" data-view="toolsView">
+                            <span class="home-link-index">05</span>
+                            <span><strong>Tools</strong><small>See planned utilities for a future update.</small></span>
+                            <span class="home-link-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="home-data-note">Community reference only. Missing details are left unfilled rather than guessed.</p>
+            </section>
+
+            <!-- Main view container (Table) -->
+            <div id="mainView" class="hub-view hidden">
+                <section class="hub-page-heading" aria-labelledby="databaseHeading">
+                    <div>
+                        <p class="hub-eyebrow">Animon index</p>
+                        <h1 id="databaseHeading">Animon Database</h1>
+                        <p>Search, filter, compare, and open an Animon profile.</p>
+                    </div>
+                    <span class="hub-record-label"><span id="animonTotalCount">80</span> recorded Animon</span>
+                </section>
+
+                <!-- Search and Filter Controls -->
+                <div id="controlPanel" class="flex flex-col gap-4 p-4 bg-gray-800/50 rounded-lg shadow-xl mb-6 backdrop-blur-sm border border-gray-700">
+                    <div class="flex flex-col md:flex-row flex-wrap items-center justify-center md:justify-start gap-4 w-full">
+                        <input type="text" id="searchInput" placeholder="Search Animon by name..." aria-label="Search Animon by name" class="w-full md:flex-1 p-2.5 rounded-md bg-gray-700 text-white placeholder-gray-400 border border-transparent focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200">
+                        
+                        <!-- Filter Dropdowns Container -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                            <!-- TYPE Filter -->
+                            <div class="flex items-center gap-2">
+                                <label for="filter-types" class="text-gray-400 text-sm md:text-base whitespace-nowrap">TYPE:</label>
+                                <div class="relative min-w-28">
+                                    <select id="filter-types" class="p-2.5 pr-8 w-full rounded-md bg-gray-700 text-white border border-transparent focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 text-sm md:text-base appearance-none">
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l-.707.707L15 19.414l5.707-5.707-.707-.707L15 18.293z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- LOCATION Filter -->
+                            <div class="flex items-center gap-2">
+                                <label for="filter-location" class="text-gray-400 text-sm md:text-base whitespace-nowrap">LOCATION:</label>
+                                <div class="relative min-w-28">
+                                    <select id="filter-location" class="p-2.5 pr-8 w-full rounded-md bg-gray-700 text-white border border-transparent focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 text-sm md:text-base appearance-none">
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l-.707.707L15 19.414l5.707-5.707-.707-.707L15 18.293z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TV GIVEN Filter -->
+                            <div class="flex items-center gap-2">
+                                <label for="filter-tvsGiven" class="text-gray-400 text-sm md:text-base whitespace-nowrap">TV GIVEN:</label>
+                                <div class="relative min-w-28">
+                                    <select id="filter-tvsGiven" class="p-2.5 pr-8 w-full rounded-md bg-gray-700 text-white border border-transparent focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 text-sm md:text-base appearance-none">
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l-.707.707L15 19.414l5.707-5.707-.707-.707L15 18.293z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sort by Stat Dropdown -->
+                            <div class="flex items-center gap-2">
+                                <label for="sortStats" class="text-gray-400 text-sm md:text-base whitespace-nowrap">STATS:</label>
+                                <div class="relative min-w-28">
+                                    <select id="sortStats" class="p-2.5 pr-8 w-full rounded-md bg-gray-700 text-white border border-transparent focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 text-sm md:text-base appearance-none">
+                                        <option value="">All Stats</option>
+                                        <option value="total">TOTAL</option>
+                                        <option value="atk">ATK</option>
+                                        <option value="spatk">SPATK</option>
+                                        <option value="def">DEF</option>
+                                        <option value="spdef">SPDEF</option>
+                                        <option value="spd">SPD</option>
+                                        <option value="hp">HP</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l-.707.707L15 19.414l5.707-5.707-.707-.707L15 18.293z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-view-toolbar">
+                    <p><strong id="animonResultCount">80</strong> Animon shown</p>
+                    <div class="view-switch" role="group" aria-label="Choose Animon layout">
+                        <button id="tableModeBtn" class="is-selected" type="button" aria-pressed="true">Table</button>
+                        <button id="cardModeBtn" type="button" aria-pressed="false">Cards</button>
+                    </div>
+                </div>
+
+                <!-- Main Table and Sidebar Container -->
+                <div class="flex flex-col xl:flex-row gap-6">
+                    <!-- Animon Table -->
+                    <div id="tableContainer" class="flex-1 overflow-x-auto scrollbar-hide bg-gray-800/50 rounded-lg shadow-xl border border-gray-700">
+                        <table class="min-w-full divide-y divide-gray-700">
+                            <thead class="bg-gray-800 sticky top-0 z-10">
+                                <tr>
+                                    <th id="sort-ref" class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-blue-400 cursor-pointer rounded-tl-lg hover:bg-gray-700 transition-colors duration-200">REF</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-left uppercase tracking-wider text-white">ANIMON</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-white">TYPE</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-left uppercase tracking-wider text-white">LOCATION</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-white">TV GIVEN</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-atk">ATK</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-spatk">SPATK</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-def">DEF</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-spdef">SPDEF</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-spd">SPD</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-hp">HP</th>
+                                    <th class="py-3 px-2 text-xs md:text-sm font-semibold text-center uppercase tracking-wider text-white rounded-tr-lg">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody id="animonTableBody" class="divide-y divide-gray-700">
+                                <!-- Table rows will be populated here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="animonCards" class="animon-card-grid hidden" aria-live="polite"></div>
+
+                    <!-- Animon Details Sidebar (kept in DOM but off-canvas by default) -->
+                    <aside id="animonSidebar" class="bg-gray-900/90 shadow-2xl z-20 overflow-y-auto scrollbar-hide">
+                        <div class="flex items-center justify-between pb-4 border-b border-gray-700">
+                            <h2 class="text-2xl font-bold text-white">Animon Details</h2>
+                            <button id="closeSidebarBtn" class="p-2 text-gray-400 hover:text-white transition-colors duration-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="sidebarContent" class="flex flex-col h-full overflow-y-auto pt-4">
+                            <div id="sidebarArtwork" class="sidebar-art-placeholder data-image-slot" aria-label="Artwork placeholder"></div>
+                            <div class="mb-4">
+                                <h3 id="sidebarName" class="text-4xl font-extrabold text-blue-400 drop-shadow-md mb-2"></h3>
+                                <p id="sidebarRef" class="text-xl font-medium text-gray-400"></p>
+                            </div>
+                            
+                            <div class="p-4 rounded-lg bg-gray-800 border border-gray-700 shadow-lg mb-4">
+                                <h4 class="text-lg font-semibold text-gray-200 mb-2">Types</h4>
+                                <div id="sidebarTypes" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-gray-800 border border-gray-700 shadow-lg mb-4">
+                                <h4 class="text-lg font-semibold text-gray-200 mb-2">Recorded item drops</h4>
+                                <div id="sidebarDrops" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-gray-800 border border-gray-700 shadow-lg mb-4 stats-chart-container">
+                                <h4 class="text-lg font-semibold text-gray-200 mb-2">Stats</h4>
+                                <canvas id="statsRadarChart" class="w-full"></canvas>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-gray-800 border border-gray-700 shadow-lg mb-4">
+                                <h4 class="text-lg font-semibold text-gray-200 mb-2">Notes</h4>
+                                <p id="sidebarNotes" class="text-gray-400 text-sm"></p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- Type chart view container -->
+            <div id="matchupsView" class="hub-view hidden">
+                <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg shadow-xl mb-6 backdrop-blur-sm border border-gray-700">
+                    <button id="backBtn" data-view="mainView" class="px-5 py-2.5 rounded-md text-sm md:text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                        Back to Animon
+                    </button>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white text-center">Type Chart</h2>
+                </div>
+
+                <!-- Type Selection & Results -->
+                <div class="bg-gray-800/50 p-6 rounded-lg shadow-xl border border-gray-700">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-white mb-3 text-center">Select up to two types</h3>
+
+                        <!-- Smooth Toggle Button (replaces radios) -->
+                        <div class="flex justify-center gap-4 mb-4">
+                            <div id="modeToggle" class="inline-flex items-center rounded-full bg-gray-700 p-1 ring-1 ring-gray-600">
+                                <button id="toggleOffense" class="px-4 py-1 rounded-full bg-red-600 text-white text-sm font-semibold transition-all duration-150">Offense</button>
+                                <button id="toggleDefense" class="px-4 py-1 rounded-full text-gray-300 text-sm font-semibold transition-all duration-150">Defense</button>
+                            </div>
+                        </div>
+
+                        <div id="typeButtonsContainer" class="flex flex-wrap justify-center gap-3">
+                            <!-- Type buttons will be generated here -->
+                        </div>
+                        <div id="selectedTypesDisplay" class="mt-4 flex flex-wrap justify-center gap-2">
+                             <!-- Selected types will be displayed here -->
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Left box (content and heading changed dynamically by JS) -->
+                        <div id="leftBox" class="bg-gray-900 rounded-lg p-4 border border-green-500/50">
+                            <h4 id="leftHeading" class="text-lg font-semibold text-green-400 mb-3 text-center">Super Effective</h4>
+                            <div id="weakAgainst" class="flex flex-wrap justify-center gap-3">
+                                <p class="text-gray-400 text-sm">Select types above to see results.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right box (content and heading changed dynamically by JS) -->
+                        <div id="rightBox" class="bg-gray-900 rounded-lg p-4 border border-amber-500/50">
+                            <h4 id="rightHeading" class="text-lg font-semibold text-amber-400 mb-3 text-center">Ineffective Against</h4>
+                            <div id="strongAgainst" class="flex flex-wrap justify-center gap-3">
+                                <p class="text-gray-400 text-sm">Select types above to see results.</p>
+                            </div>
+                        </div>
+                        <div id="unknownMatchupsResult" class="unknown-matchup-note" aria-live="polite" hidden></div>
+                    </div>
+                </div>
+
+                <section class="type-matrix-section" aria-labelledby="typeMatrixHeading">
+                    <div class="section-intro">
+                        <p class="hub-eyebrow">Reference table</p>
+                        <h2 id="typeMatrixHeading">Effectiveness matrix</h2>
+                        <p>Rows are attacking types; columns are defending types.</p>
+                    </div>
+                    <div class="matrix-legend" aria-label="Type chart legend">
+                        <span><i class="matrix-swatch known-strong"></i> More effective</span>
+                        <span><i class="matrix-swatch known-neutral"></i> Listed as neutral</span>
+                        <span><i class="matrix-swatch known-weak"></i> Less effective</span>
+                        <span><i class="matrix-swatch unknown-value"></i> Not listed</span>
+                    </div>
+                    <p class="matrix-caveat">A “?” means the current matchup data does not list a value for that pair. The calculator keeps these pairs unknown rather than assuming a neutral result.</p>
+                    <div class="type-matrix-wrap">
+                        <table id="typeMatrix" class="type-matrix">
+                            <caption class="sr-only">Recorded type effectiveness values; missing pairs are marked unknown.</caption>
+                            <thead id="typeMatrixHead"></thead>
+                            <tbody id="typeMatrixBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <section id="locationsView" class="hub-view hidden">
+                <header class="section-page-header">
+                    <p class="hub-eyebrow">World index</p>
+                    <h1>Locations</h1>
+                    <p>Places linked to Animon in the records currently available.</p>
+                </header>
+                <div class="directory-layout">
+                    <aside class="directory-index">
+                        <h2>Recorded places</h2>
+                        <div id="locationList" class="directory-list"></div>
+                    </aside>
+                    <article id="locationDetail" class="directory-detail" aria-live="polite"></article>
+                </div>
+            </section>
+
+            <section id="itemsView" class="hub-view hidden">
+                <header class="section-page-header">
+                    <p class="hub-eyebrow">Drop index</p>
+                    <h1>Items</h1>
+                    <p>Names collected from existing Animon item-drop records.</p>
+                </header>
+                <div class="directory-layout">
+                    <aside class="directory-index">
+                        <h2>Recorded items <span id="itemCountLabel"></span></h2>
+                        <div id="itemList" class="directory-list"></div>
+                    </aside>
+                    <article id="itemDetail" class="directory-detail" aria-live="polite"></article>
+                </div>
+            </section>
+
+            <section id="toolsView" class="hub-view hidden">
+                <header class="section-page-header">
+                    <p class="hub-eyebrow">Coming later</p>
+                    <h1>Tools</h1>
+                    <p>Planned utilities for building teams and preparing farming routes.</p>
+                </header>
+                <div class="planned-tools">
+                    <article>
+                        <span class="planned-number">01</span>
+                        <div><h2>Team Builder</h2><p>Planned utility</p><small>This tool is not available yet.</small></div>
+                        <span class="planned-status">Planned</span>
+                    </article>
+                    <article>
+                        <span class="planned-number">02</span>
+                        <div><h2>Farming Calculator</h2><p>Planned utility</p><small>This tool is not available yet.</small></div>
+                        <span class="planned-status">Planned</span>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const dataLoadError = document.getElementById('dataLoadError');
+            let loadedData;
+            try {
+                const fileNames = ['animon.json', 'locations.json', 'items.json', 'relationships.json', 'type-matchups.json'];
+                const loadedFiles = await Promise.all(fileNames.map(async fileName => {
+                    const response = await fetch(`data/${fileName}`, { cache: 'no-cache' });
+                    if (!response.ok) throw new Error(`${fileName} returned HTTP ${response.status}`);
+                    return response.json();
+                }));
+                loadedData = { animon: loadedFiles[0], locations: loadedFiles[1], items: loadedFiles[2], relationships: loadedFiles[3], matchups: loadedFiles[4] };
+                const { animon, locations, items, relationships, matchups } = loadedData;
+                const assertUniqueIds = (records, label) => {
+                    if (!Array.isArray(records)) throw new Error(`${label} must be a JSON list.`);
+                    const ids = records.map(record => record.id);
+                    if (ids.some(id => typeof id !== 'string' || !id.trim()) || new Set(ids).size !== ids.length) {
+                        throw new Error(`${label} contains a missing or duplicate permanent ID.`);
+                    }
+                };
+                assertUniqueIds(animon, 'Animon data');
+                assertUniqueIds(locations, 'Location data');
+                assertUniqueIds(items, 'Item data');
+                const animonIds = new Set(animon.map(record => record.id));
+                const locationIds = new Set(locations.map(record => record.id));
+                const itemIds = new Set(items.map(record => record.id));
+                const validateLinks = (links, leftIds, rightIds, leftKey, rightKey, label) => {
+                    if (!Array.isArray(links)) throw new Error(`${label} must be a JSON list.`);
+                    const seen = new Set();
+                    links.forEach(link => {
+                        const pair = `${link[leftKey]}::${link[rightKey]}`;
+                        if (!leftIds.has(link[leftKey]) || !rightIds.has(link[rightKey])) throw new Error(`${label} contains an ID that does not exist.`);
+                        if (seen.has(pair)) throw new Error(`${label} contains a duplicate link.`);
+                        seen.add(pair);
+                    });
+                };
+                validateLinks(relationships.animonLocations, animonIds, locationIds, 'animonId', 'locationId', 'Animon-location relationships');
+                validateLinks(relationships.animonItemDrops, animonIds, itemIds, 'animonId', 'itemId', 'Animon-item relationships');
+                if (!Array.isArray(matchups.types) || !matchups.effectivenessChart || !Array.isArray(matchups.unknownMatchups)) {
+                    throw new Error('Type matchup data is missing its types, chart, or explicit unknown pairs.');
+                }
+                const pairKey = (attacker, defender) => `${attacker}::${defender}`;
+                const unknownPairs = new Set(matchups.unknownMatchups.map(pair => pairKey(pair.attacker, pair.defender)));
+                if (unknownPairs.size !== matchups.unknownMatchups.length) throw new Error('Type matchup data contains duplicate unknown pairs.');
+                matchups.types.forEach(attacker => matchups.types.forEach(defender => {
+                    const hasValue = Object.prototype.hasOwnProperty.call(matchups.effectivenessChart[attacker] || {}, defender);
+                    const isUnknown = unknownPairs.has(pairKey(attacker, defender));
+                    if (hasValue === isUnknown) throw new Error(`Type matchup is missing or contradictory: ${attacker} vs ${defender}.`);
+                }));
+                unknownPairs.forEach(key => {
+                    const [attacker, defender] = key.split('::');
+                    if (!matchups.types.includes(attacker) || !matchups.types.includes(defender)) throw new Error('Unknown matchup refers to a type that does not exist.');
+                });
+            } catch (error) {
+                console.error('Animon Hub data could not be loaded.', error);
+                if (dataLoadError) {
+                    dataLoadError.hidden = false;
+                    dataLoadError.querySelector('[data-load-error-detail]').textContent = `${error.message} Open this page through a local development server and keep the data folder beside it.`;
+                }
+                return;
+            }
+
+            const animonData = loadedData.animon;
+            const locationData = loadedData.locations;
+            const itemData = loadedData.items;
+            const relationships = loadedData.relationships;
+            const effectivenessChart = loadedData.matchups.effectivenessChart;
+            const allTypes = loadedData.matchups.types;
+            const animonById = new Map(animonData.map(animon => [animon.id, animon]));
+            const locationEntries = new Map(locationData.map(location => [location.id, { location, animonEntries: [] }]));
+            const itemEntries = new Map(itemData.map(item => [item.id, { ...item, animonEntries: [] }]));
+            const itemIdsByAnimonId = new Map(animonData.map(animon => [animon.id, []]));
+            relationships.animonLocations.forEach(link => {
+                locationEntries.get(link.locationId).animonEntries.push({ animon: animonById.get(link.animonId) });
+            });
+            relationships.animonItemDrops.forEach(link => {
+                itemEntries.get(link.itemId).animonEntries.push({ animon: animonById.get(link.animonId) });
+                itemIdsByAnimonId.get(link.animonId).push(link.itemId);
+            });
+            let displayedData = [...animonData];
+            let sortDirection = 'asc';
+            let currentStatSort = '';
+            let currentAnimonLayout = 'table';
+
+            const tableBody = document.getElementById('animonTableBody');
+            const searchInput = document.getElementById('searchInput');
+            const sortRefBtn = document.getElementById('sort-ref');
+            const sortStats = document.getElementById('sortStats');
+            const animonSidebar = document.getElementById('animonSidebar');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+            const sidebarName = document.getElementById('sidebarName');
+            const sidebarRef = document.getElementById('sidebarRef');
+            const sidebarTypes = document.getElementById('sidebarTypes');
+            const sidebarNotes = document.getElementById('sidebarNotes');
+            const sidebarDrops = document.getElementById('sidebarDrops');
+            const sidebarArtwork = document.getElementById('sidebarArtwork');
+            const statsCanvas = document.getElementById('statsRadarChart');
+            
+            // NEW UI ELEMENTS
+            const mainView = document.getElementById('mainView');
+            const matchupsView = document.getElementById('matchupsView');
+            const homeView = document.getElementById('homeView');
+            const locationsView = document.getElementById('locationsView');
+            const itemsView = document.getElementById('itemsView');
+            const toolsView = document.getElementById('toolsView');
+            const homeSearchInput = document.getElementById('homeSearchInput');
+            const homeSearchResults = document.getElementById('homeSearchResults');
+            const animonCards = document.getElementById('animonCards');
+            const tableContainer = document.getElementById('tableContainer');
+            const animonResultCount = document.getElementById('animonResultCount');
+            const tableModeBtn = document.getElementById('tableModeBtn');
+            const cardModeBtn = document.getElementById('cardModeBtn');
+            const locationList = document.getElementById('locationList');
+            const locationDetail = document.getElementById('locationDetail');
+            const itemList = document.getElementById('itemList');
+            const itemDetail = document.getElementById('itemDetail');
+            const itemCountLabel = document.getElementById('itemCountLabel');
+            const typeMatrixHead = document.getElementById('typeMatrixHead');
+            const typeMatrixBody = document.getElementById('typeMatrixBody');
+            const unknownMatchupsResult = document.getElementById('unknownMatchupsResult');
+            const homeAnimonCount = document.getElementById('homeAnimonCount');
+            const homeLocationCount = document.getElementById('homeLocationCount');
+            const homeItemCount = document.getElementById('homeItemCount');
+            const animonTotalCount = document.getElementById('animonTotalCount');
+            const typeButtonsContainer = document.getElementById('typeButtonsContainer');
+            const selectedTypesDisplay = document.getElementById('selectedTypesDisplay');
+            const weakAgainstDiv = document.getElementById('weakAgainst'); // left box content (dynamic)
+            const strongAgainstDiv = document.getElementById('strongAgainst'); // right box content (dynamic)
+            const leftBox = document.getElementById('leftBox');
+            const rightBox = document.getElementById('rightBox');
+            const leftHeading = document.getElementById('leftHeading');
+            const rightHeading = document.getElementById('rightHeading');
+
+            // Toggle elements (new)
+            const modeToggle = document.getElementById('modeToggle');
+            const toggleOffense = document.getElementById('toggleOffense');
+            const toggleDefense = document.getElementById('toggleDefense');
+            
+            // Filter dropdowns
+            const filterTypes = document.getElementById('filter-types');
+            const filterLocation = document.getElementById('filter-location');
+            const filterTvsGiven = document.getElementById('filter-tvsGiven');
+
+            let myChart = null;
+            let selectedMatchupTypes = [];
+            let matchupMode = 'offense'; // 'offense' or 'defense'
+
+            // Define the filter dropdowns to generate options for
+            const filters = [
+                { id: 'filter-types', key: 'types', label: 'TYPE' },
+                { id: 'filter-location', key: 'location', label: 'LOCATION' },
+                { id: 'filter-tvsGiven', key: 'tvsGiven', label: 'TV GIVEN' }
+            ];
+
+            // Type color mapping
+            const typeColors = {
+                'Neutral': 'bg-stone-500 border-stone-400',
+                'Fire': 'bg-orange-600 border-orange-500',
+                'Water': 'bg-blue-600 border-blue-500',
+                'Nature': 'bg-lime-600 border-lime-500',
+                'Earth': 'bg-yellow-800 border-yellow-700',
+                'Wind': 'bg-teal-600 border-teal-500',
+                'Ice': 'bg-sky-400 border-sky-300',
+                'Lightning': 'bg-yellow-400 border-yellow-300',
+                'Psychic': 'bg-pink-600 border-pink-500',
+                'Soul': 'bg-indigo-600 border-indigo-500',
+                'Demon': 'bg-purple-600 border-purple-500',
+                'Poison': 'bg-green-600 border-green-500',
+                'Fighting': 'bg-red-600 border-red-500',
+                'Light': 'bg-white text-gray-900 border-white',
+                'Dark': 'bg-gray-600 border-gray-500',
+                'Beast': 'bg-amber-800 border-amber-700'
+            };
+
+            // Location color mapping
+            const locationColors = {
+                'Sunburst Valley': 'text-orange-400',
+                'Great Plains': 'text-green-400',
+                'Fishing': 'text-blue-400',
+                'Cave': 'text-amber-600',
+                'Laboratory': 'text-purple-400',
+                'N/A': 'text-gray-400'
+            };
+
+            // Helper function to colorize Location
+            const getLocationHTML = (location) => {
+                if (!location || location === 'N/A') {
+                    return `<span class="text-gray-400">N/A</span>`;
+                }
+
+                // Split by '/' in case of multi-location
+                const locations = location.split('/').map(loc => loc.trim());
+                
+                return locations.map(loc => {
+                    const colorClass = locationColors[loc] || 'text-gray-200';
+                    return `<span class="${colorClass} font-semibold">${loc}</span>`;
+                }).join(' / ');
+            };
+
+            // Helper function to colorize TV Given stats
+            const getTVsGivenHTML = (tvsGiven) => {
+                if (!tvsGiven || tvsGiven === 'N/A') {
+                    return `<span class="text-gray-400">N/A</span>`;
+                }
+
+                const tvStatColors = {
+                    'ATK': 'text-atk',
+                    'SPATK': 'text-spatk',
+                    'DEF': 'text-def',
+                    'SPDEF': 'text-spdef',
+                    'SPD': 'text-spd',
+                    'HP': 'text-hp',
+                    'TOTAL': 'text-white'
+                };
+
+                // Normalize each TV entry (remove spaces, uppercase) for mapping, but keep raw for display
+                const tvs = tvsGiven.split(',').map(tv => {
+                    const raw = tv.trim();
+                    const norm = raw.replace(/\s+/g, '').toUpperCase(); // e.g., "SP ATK" -> "SPATK"
+                    return { raw, norm };
+                });
+
+                return tvs.map(({ raw, norm }, i) => {
+                    const colorClass = tvStatColors[norm] || 'text-white';
+                    // join with comma+space between multiple entries
+                    return `<span class="${colorClass} font-semibold">${raw}</span>`;
+                }).join(', ');
+            };
+
+            const renderImageSlot = (container, imagePath, heading, detail, altText) => {
+                const showPlaceholder = () => {
+                    const title = document.createElement('strong');
+                    title.textContent = heading;
+                    const message = document.createElement('span');
+                    message.textContent = detail;
+                    container.replaceChildren(title, message);
+                };
+                const path = typeof imagePath === 'string' ? imagePath.trim() : '';
+                if (!path) {
+                    showPlaceholder();
+                    return;
+                }
+
+                const image = document.createElement('img');
+                image.src = path;
+                image.alt = altText;
+                image.loading = 'lazy';
+                image.addEventListener('error', showPlaceholder, { once: true });
+                container.replaceChildren(image);
+            };
+
+            const openAnimonById = (animonId) => {
+                const animon = animonById.get(animonId);
+                if (!animon) return;
+                searchInput.value = '';
+                filterTypes.value = 'All';
+                filterLocation.value = 'All';
+                filterTvsGiven.value = 'All';
+                sortStats.value = '';
+                sortDirection = 'asc';
+                updateTableDisplay();
+                switchView('mainView');
+                showAnimonDetails(animon);
+            };
+
+            const appendLinkedAnimon = (container, entries) => {
+                const list = document.createElement('div');
+                list.className = 'linked-animon-list';
+                entries.forEach(({ animon }) => {
+                    const button = document.createElement('button');
+                    button.className = 'linked-animon';
+                    button.type = 'button';
+                    button.dataset.animonId = animon.id;
+                    const name = document.createElement('span');
+                    name.textContent = animon.name;
+                    const ref = document.createElement('small');
+                    ref.textContent = `REF ${animon.ref}`;
+                    button.append(name, ref);
+                    list.appendChild(button);
+                });
+                container.appendChild(list);
+            };
+
+            const renderLocations = (selectedLocationId) => {
+                const entries = Array.from(locationEntries.entries()).sort((a, b) => a[1].location.name.localeCompare(b[1].location.name));
+                locationList.innerHTML = '';
+                if (entries.length === 0) {
+                    locationList.innerHTML = '<p class="empty-state">No location names are recorded yet.</p>';
+                    locationDetail.innerHTML = '<p class="empty-state">Location details will appear here when verified information is available.</p>';
+                    return;
+                }
+
+                const activeId = locationEntries.has(selectedLocationId) ? selectedLocationId : entries[0][0];
+                entries.forEach(([locationId, entry]) => {
+                    const button = document.createElement('button');
+                    button.className = `directory-entry${locationId === activeId ? ' is-selected' : ''}`;
+                    button.type = 'button';
+                    button.dataset.locationId = locationId;
+                    const label = document.createElement('span');
+                    label.textContent = entry.location.name;
+                    const count = document.createElement('span');
+                    count.className = 'directory-entry-count';
+                    count.textContent = String(entry.animonEntries.length);
+                    button.append(label, count);
+                    locationList.appendChild(button);
+                });
+
+                const locationEntry = locationEntries.get(activeId);
+                const location = locationEntry.location;
+                locationDetail.innerHTML = '';
+                const title = document.createElement('h2');
+                title.textContent = location.name;
+                const lede = document.createElement('p');
+                lede.className = 'directory-detail-lede';
+                lede.textContent = `${locationEntry.animonEntries.length} Animon ${locationEntry.animonEntries.length === 1 ? 'record is' : 'records are'} associated with this location in the current data.`;
+                const artwork = document.createElement('div');
+                artwork.className = 'directory-image-placeholder data-image-slot';
+                renderImageSlot(artwork, location.image, 'LOCATION IMAGE', 'No image added', `${location.name} image`);
+                locationDetail.append(title, lede, artwork);
+                if (location.description) {
+                    const description = document.createElement('p');
+                    description.className = 'directory-detail-lede';
+                    description.textContent = location.description;
+                    locationDetail.appendChild(description);
+                } else {
+                    const detailsNote = document.createElement('p');
+                    detailsNote.className = 'empty-data-note';
+                    detailsNote.textContent = 'No additional verified location details are included in the current records.';
+                    locationDetail.appendChild(detailsNote);
+                }
+                const relatedTitle = document.createElement('h3');
+                relatedTitle.textContent = 'Associated Animon';
+                locationDetail.appendChild(relatedTitle);
+                appendLinkedAnimon(locationDetail, locationEntry.animonEntries);
+
+                const map = document.createElement('div');
+                map.className = 'map-placeholder data-image-slot';
+                renderImageSlot(map, location.mapImage, 'Map space', 'No map provided', `${location.name} map`);
+                locationDetail.appendChild(map);
+            };
+
+            const renderItems = (selectedKey) => {
+                const entries = Array.from(itemEntries.entries()).sort((a, b) => a[1].name.localeCompare(b[1].name));
+                itemList.innerHTML = '';
+                itemCountLabel.textContent = `(${entries.length})`;
+                if (entries.length === 0) {
+                    itemList.innerHTML = '<p class="empty-state">No item names are present in the recorded drop lists.</p>';
+                    itemDetail.innerHTML = '<p class="empty-state">Item information will appear here when recorded.</p>';
+                    return;
+                }
+
+                const activeKey = itemEntries.has(selectedKey) ? selectedKey : entries[0][0];
+                entries.forEach(([key, item]) => {
+                    const button = document.createElement('button');
+                    button.className = `directory-entry${key === activeKey ? ' is-selected' : ''}`;
+                    button.type = 'button';
+                    button.dataset.itemKey = key;
+                    const label = document.createElement('span');
+                    label.textContent = item.name;
+                    const count = document.createElement('span');
+                    count.className = 'directory-entry-count';
+                    count.textContent = String(item.animonEntries.length);
+                    button.append(label, count);
+                    itemList.appendChild(button);
+                });
+
+                const item = itemEntries.get(activeKey);
+                itemDetail.innerHTML = '';
+                const title = document.createElement('h2');
+                title.textContent = item.name;
+                const lede = document.createElement('p');
+                lede.className = 'directory-detail-lede';
+                lede.textContent = `This name appears in the drop lists for ${item.animonEntries.length} recorded Animon.`;
+                const artwork = document.createElement('div');
+                artwork.className = 'directory-image-placeholder data-image-slot';
+                renderImageSlot(artwork, item.image, 'ITEM IMAGE', 'No image added', `${item.name} image`);
+                const properties = document.createElement('dl');
+                properties.className = 'item-property-list';
+                [['Description', item.description || 'Not recorded in the source data.'], ['Additional notes', item.additionalNotes || 'Not recorded in the source data.']].forEach(([label, value]) => {
+                    const term = document.createElement('dt');
+                    term.textContent = label;
+                    const description = document.createElement('dd');
+                    description.textContent = value;
+                    properties.append(term, description);
+                });
+                const relatedTitle = document.createElement('h3');
+                relatedTitle.textContent = 'Dropped by';
+                itemDetail.append(title, lede, artwork, properties, relatedTitle);
+                appendLinkedAnimon(itemDetail, item.animonEntries);
+            };
+
+            const renderTypeMatrix = () => {
+                typeMatrixHead.innerHTML = '';
+                typeMatrixBody.innerHTML = '';
+                const headerRow = document.createElement('tr');
+                const corner = document.createElement('th');
+                corner.scope = 'col';
+                corner.textContent = 'ATTACK ↓ / DEFENSE →';
+                headerRow.appendChild(corner);
+                allTypes.forEach(defender => {
+                    const header = document.createElement('th');
+                    header.scope = 'col';
+                    header.textContent = defender;
+                    headerRow.appendChild(header);
+                });
+                typeMatrixHead.appendChild(headerRow);
+
+                allTypes.forEach(attacker => {
+                    const row = document.createElement('tr');
+                    const rowHeader = document.createElement('th');
+                    rowHeader.scope = 'row';
+                    rowHeader.textContent = attacker;
+                    row.appendChild(rowHeader);
+                    allTypes.forEach(defender => {
+                        const cell = document.createElement('td');
+                        const attackerValues = effectivenessChart[attacker] || {};
+                        const hasValue = Object.prototype.hasOwnProperty.call(attackerValues, defender);
+                        if (!hasValue) {
+                            cell.className = 'unknown-value';
+                            cell.textContent = '?';
+                            cell.title = `No recorded value for ${attacker} attacking ${defender}.`;
+                            cell.setAttribute('aria-label', `${attacker} against ${defender}: unknown`);
+                        } else {
+                            const value = attackerValues[defender];
+                            cell.className = value === 0 ? 'known-immune' : value > 1 ? 'known-strong' : value < 1 ? 'known-weak' : 'known-neutral';
+                            cell.textContent = formatMult(value);
+                            cell.title = `${attacker} attacking ${defender}: ${formatMult(value)} (recorded value).`;
+                            cell.setAttribute('aria-label', `${attacker} against ${defender}: ${formatMult(value)}`);
+                        }
+                        row.appendChild(cell);
+                    });
+                    typeMatrixBody.appendChild(row);
+                });
+            };
+
+            const renderHomeSearchResults = () => {
+                const query = homeSearchInput.value.trim().toLocaleLowerCase();
+                homeSearchResults.innerHTML = '';
+                if (!query) {
+                    homeSearchResults.hidden = true;
+                    return;
+                }
+
+                const results = [];
+                animonData.forEach(animon => {
+                    if (animon.name.toLocaleLowerCase().includes(query) || String(animon.ref).includes(query)) {
+                        results.push({ kind: 'animon', label: animon.name, detail: `REF ${animon.ref}`, id: animon.id });
+                    }
+                });
+                locationEntries.forEach((entry, id) => {
+                    if (entry.location.name.toLocaleLowerCase().includes(query)) {
+                        results.push({ kind: 'location', label: entry.location.name, detail: `${entry.animonEntries.length} associated Animon`, id });
+                    }
+                });
+                itemEntries.forEach((item, id) => {
+                    if (item.name.toLocaleLowerCase().includes(query)) {
+                        results.push({ kind: 'item', label: item.name, detail: `${item.animonEntries.length} associated Animon`, id });
+                    }
+                });
+
+                if (results.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.className = 'home-search-empty';
+                    empty.textContent = 'No matching Animon, locations, or items were found in the current records.';
+                    homeSearchResults.appendChild(empty);
+                } else {
+                    results.slice(0, 10).forEach(result => {
+                        const button = document.createElement('button');
+                        button.className = 'home-search-result';
+                        button.type = 'button';
+                        button.setAttribute('role', 'option');
+                        button.dataset.searchKind = result.kind;
+                        if (result.kind === 'animon') button.dataset.animonId = result.id;
+                        if (result.kind === 'location') button.dataset.locationId = result.id;
+                        if (result.kind === 'item') button.dataset.itemKey = result.id;
+                        const label = document.createElement('span');
+                        const title = document.createElement('strong');
+                        title.textContent = result.label;
+                        const detail = document.createElement('small');
+                        detail.textContent = result.detail;
+                        label.append(title, detail);
+                        const kind = document.createElement('span');
+                        kind.textContent = result.kind;
+                        button.append(label, kind);
+                        homeSearchResults.appendChild(button);
+                    });
+                }
+                homeSearchResults.hidden = false;
+            };
+
+            // Render table rows
+            const renderTable = (data) => {
+                tableBody.innerHTML = '';
+                if (data.length === 0) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.innerHTML = '<td class="empty-state" colspan="12">No Animon match these search and filter choices.</td>';
+                    tableBody.appendChild(emptyRow);
+                    return;
+                }
+
+                data.forEach(animon => {
+                    const row = document.createElement('tr');
+                    row.className = 'border-b border-gray-700/50 cursor-pointer transition-colors duration-200 hover:bg-gray-700/50';
+                    row.dataset.ref = animon.ref;
+
+                    // Use the helper functions to colorize location and TVsGiven
+                    const locationHTML = getLocationHTML(animon.location);
+                    const tvsHTML = getTVsGivenHTML(animon.tvsGiven);
+
+                    row.innerHTML = `
+                        <td class="py-2 px-2 text-center text-sm md:text-base font-medium">${animon.ref}</td>
+                        <td class="py-2 px-2 whitespace-nowrap text-sm md:text-base font-semibold text-blue-300">${animon.name}</td>
+                        <td class="py-2 px-2 whitespace-nowrap text-sm md:text-base text-center">
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                ${animon.types.map(type => `
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full text-white ${typeColors[type] || 'bg-gray-400'} border border-opacity-50">
+                                        ${type}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </td>
+                        <td class="py-2 px-2 text-sm md:text-base">${locationHTML}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center">${tvsHTML}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center text-atk">${animon.stats.atk}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center text-spatk">${animon.stats.spatk}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center text-def">${animon.stats.def}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center text-spdef">${animon.stats.spdef}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center text-spd">${animon.stats.spd}</td>
+                        <td class="py-2 px-2 text-sm md:text-base text-center text-hp">${animon.stats.hp}</td>
+                        <td class="py-2 px-2 text-sm md:text-base font-semibold text-center">${animon.stats.total}</td>
+                    `;
+
+                    // Stop event propagation to prevent the body's click listener from immediately closing the sidebar.
+                    row.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        showAnimonDetails(animon);
+                    });
+                    tableBody.appendChild(row);
+                });
+            };
+
+            const renderAnimonCards = (data) => {
+                animonCards.innerHTML = '';
+                if (data.length === 0) {
+                    const emptyState = document.createElement('p');
+                    emptyState.className = 'empty-state';
+                    emptyState.textContent = 'No Animon match these search and filter choices.';
+                    animonCards.appendChild(emptyState);
+                    return;
+                }
+
+                data.forEach(animon => {
+                    const card = document.createElement('article');
+                    card.className = 'animon-card';
+                    card.tabIndex = 0;
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('aria-label', `Open ${animon.name} profile`);
+
+                    const artwork = document.createElement('div');
+                    artwork.className = 'animon-art-placeholder data-image-slot';
+                    renderImageSlot(artwork, animon.image, 'ARTWORK SPACE', 'No approved image added', `${animon.name} artwork`);
+                    card.appendChild(artwork);
+
+                    const content = document.createElement('div');
+                    content.className = 'animon-card-body';
+                    const reference = document.createElement('div');
+                    reference.className = 'animon-card-ref';
+                    reference.textContent = `REF ${animon.ref}`;
+                    content.appendChild(reference);
+
+                    const name = document.createElement('h2');
+                    name.textContent = animon.name;
+                    content.appendChild(name);
+
+                    const types = document.createElement('div');
+                    types.className = 'animon-card-types';
+                    animon.types.forEach(type => {
+                        const badge = document.createElement('span');
+                        badge.className = `px-2 py-1 text-xs font-semibold rounded-full text-white ${typeColors[type] || 'bg-gray-500'}`;
+                        badge.textContent = type;
+                        types.appendChild(badge);
+                    });
+                    content.appendChild(types);
+
+                    const stats = document.createElement('div');
+                    stats.className = 'animon-card-stats';
+                    stats.innerHTML = `<span>ATK <strong>${animon.stats.atk}</strong></span><span>SPD <strong>${animon.stats.spd}</strong></span><span>TOTAL <strong>${animon.stats.total}</strong></span>`;
+                    content.appendChild(stats);
+                    card.appendChild(content);
+
+                    const openCard = () => showAnimonDetails(animon);
+                    card.addEventListener('click', event => {
+                        event.stopPropagation();
+                        openCard();
+                    });
+                    card.addEventListener('keydown', event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            openCard();
+                        }
+                    });
+                    card.dataset.animonId = animon.id;
+                    animonCards.appendChild(card);
+                });
+            };
+
+            const setAnimonLayout = (layout) => {
+                currentAnimonLayout = layout;
+                const showCards = layout === 'cards';
+                tableContainer.classList.toggle('hidden', showCards);
+                animonCards.classList.toggle('hidden', !showCards);
+                tableModeBtn.classList.toggle('is-selected', !showCards);
+                cardModeBtn.classList.toggle('is-selected', showCards);
+                tableModeBtn.setAttribute('aria-pressed', String(!showCards));
+                cardModeBtn.setAttribute('aria-pressed', String(showCards));
+            };
+
+            // Populate filter options
+            const populateFilters = () => {
+                filters.forEach(filter => {
+                    const select = document.getElementById(filter.id);
+                    if (!select) return;
+                    
+                    let options;
+                    if (filter.id === 'filter-types') {
+                        options = ['All', ...allTypes];
+                    } else if (filter.id === 'filter-location') {
+                        options = ['All', ...locationData.map(location => location.name).sort(), 'N/A'];
+                    } else if (filter.id === 'filter-tvsGiven') {
+                        const values = new Set();
+                        animonData.forEach(animon => {
+                            const tvValues = typeof animon.tvsGiven === 'string' ? animon.tvsGiven.split(',').map(value => value.trim()) : [];
+                            tvValues.forEach(value => values.add(value));
+                        });
+                        const preferredOrder = ['ATK', 'SP ATK', 'DEF', 'SP DEF', 'SPD', 'HP', 'TOTAL', 'N/A'];
+                        options = ['All', ...preferredOrder.filter(value => values.has(value)), ...Array.from(values).filter(value => !preferredOrder.includes(value)).sort()];
+                    } else {
+                        // For other filters, get unique values and sort them
+                        const values = new Set();
+                        animonData.forEach(animon => {
+                            if (filter.key === 'tvsGiven' && typeof animon[filter.key] === 'string' && animon[filter.key].includes(',')) {
+                                animon[filter.key].split(',').map(v => v.trim()).forEach(val => values.add(val));
+                            } else if (Array.isArray(animon[filter.key])) {
+                                 animon[filter.key].forEach(val => values.add(val));
+                            } else {
+                                values.add(animon[filter.key]);
+                            }
+                        });
+                        options = ['All', ...Array.from(values).sort()];
+                    }
+
+                    // Clear existing options from the select element first
+                    select.innerHTML = '';
+
+                    options.forEach(optionText => {
+                        const option = document.createElement('option');
+                        option.value = optionText;
+                        option.textContent = optionText;
+                        select.appendChild(option);
+                    });
+                });
+            };
+
+            // Apply all filters and search
+            const updateTableDisplay = () => {
+                let filteredData = [...animonData];
+
+                // Search filter
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm) {
+                    filteredData = filteredData.filter(animon => animon.name.toLowerCase().includes(searchTerm));
+                }
+
+                // Dropdown filters
+                filters.forEach(filter => {
+                    const select = document.getElementById(filter.id);
+                    if (!select) return;
+                    const selectedValue = select.value;
+                    if (selectedValue !== 'All') {
+                        filteredData = filteredData.filter(animon => {
+                            if (filter.key === 'location') {
+                                const recordedLocation = String(animon.location || '').trim();
+                                if (selectedValue === 'N/A') return recordedLocation.toLocaleLowerCase() === 'n/a';
+                                return recordedLocation.split('/').map(location => location.trim()).includes(selectedValue);
+                            }
+                            if (filter.key === 'tvsGiven') {
+                                if (typeof animon.tvsGiven === 'string') {
+                                    return animon.tvsGiven.split(',').map(v => v.trim()).includes(selectedValue);
+                                }
+                                return false;
+                            }
+                            if (Array.isArray(animon[filter.key])) {
+                                return animon[filter.key].includes(selectedValue);
+                            }
+                            return animon[filter.key] === selectedValue;
+                        });
+                    }
+                });
+
+                // Apply sorting based on the selected stat
+                currentStatSort = sortStats.value ? sortStats.value.replace(/\s+/g,'').toLowerCase() : '';
+                if (currentStatSort) {
+                    filteredData.sort((a, b) => b.stats[currentStatSort] - a.stats[currentStatSort]);
+                } else {
+                    // Default to sorting by REF
+                    filteredData.sort((a, b) => {
+                        if (sortDirection === 'asc') {
+                            return a.ref - b.ref;
+                        } else {
+                            return b.ref - a.ref;
+                        }
+                    });
+                }
+
+                displayedData = filteredData;
+                renderTable(displayedData);
+                renderAnimonCards(displayedData);
+                animonResultCount.textContent = String(displayedData.length);
+            };
+
+            // --- Type Matchup Calculator Functions ---
+            const renderTypeButtons = () => {
+                typeButtonsContainer.innerHTML = '';
+                allTypes.forEach(type => {
+                    const button = document.createElement('button');
+                    button.textContent = type;
+                    button.dataset.type = type;
+                    const isSelected = selectedMatchupTypes.includes(type);
+                    const selectedClasses = isSelected ? `ring-2 ring-offset-2 ring-offset-gray-900 ring-blue-500 scale-105` : '';
+                    button.className = `px-4 py-2 rounded-full text-sm font-semibold text-white transition-all duration-150 transform hover:scale-105 ${typeColors[type]} ${selectedClasses}`;
+                    typeButtonsContainer.appendChild(button);
+                });
+            };
+            
+            const renderSelectedTypes = () => {
+                selectedTypesDisplay.innerHTML = '';
+                selectedMatchupTypes.forEach(type => {
+                     const badge = document.createElement('span');
+                     badge.textContent = type;
+                     badge.className = `px-3 py-1 rounded-full text-sm font-semibold text-white ${typeColors[type]} animated-gradient`;
+                     selectedTypesDisplay.appendChild(badge);
+                });
+                
+                if (selectedMatchupTypes.length === 0) {
+                     selectedTypesDisplay.innerHTML = `<p class="text-gray-400 text-sm">No types selected.</p>`;
+                }
+            };
+
+            // helper to format multiplier for display
+            const formatMult = (m) => {
+                if (m === 0) return '0x';
+                // Avoid floating rounding issues: round to 2 decimal places if needed
+                if (Number.isInteger(m)) return `${m}x`;
+                return `${Math.round(m * 100) / 100}x`;
+            };
+
+            const renderUnknownMatchups = (types, direction) => {
+                unknownMatchupsResult.replaceChildren();
+                if (types.length === 0) {
+                    unknownMatchupsResult.hidden = true;
+                    return;
+                }
+
+                const heading = document.createElement('strong');
+                heading.textContent = `Unknown ${direction} type matchups (not included in calculated results):`;
+                const list = document.createElement('div');
+                list.className = 'unknown-matchup-types';
+                types.forEach(type => {
+                    const badge = document.createElement('span');
+                    badge.textContent = type;
+                    list.appendChild(badge);
+                });
+                unknownMatchupsResult.append(heading, list);
+                unknownMatchupsResult.hidden = false;
+            };
+
+            const calculateMatchups = () => {
+                // mode-specific box headings & colors
+                if (matchupMode === 'offense') {
+                    leftHeading.textContent = 'Super Effective';
+                    leftHeading.className = 'text-lg font-semibold text-green-400 mb-3 text-center';
+                    rightHeading.textContent = 'Ineffective Against';
+                    rightHeading.className = 'text-lg font-semibold text-amber-400 mb-3 text-center';
+                    leftBox.className = 'bg-gray-900 rounded-lg p-4 border border-green-500/50';
+                    rightBox.className = 'bg-gray-900 rounded-lg p-4 border border-amber-500/50';
+                } else {
+                    leftHeading.textContent = 'Resistant To';
+                    leftHeading.className = 'text-lg font-semibold text-green-400 mb-3 text-center';
+                    rightHeading.textContent = 'Vulnerable To';
+                    rightHeading.className = 'text-lg font-semibold text-red-400 mb-3 text-center';
+                    leftBox.className = 'bg-gray-900 rounded-lg p-4 border border-green-500/50';
+                    rightBox.className = 'bg-gray-900 rounded-lg p-4 border border-red-500/50';
+                }
+
+                // clear content if no selection
+                if (selectedMatchupTypes.length === 0) {
+                    weakAgainstDiv.innerHTML = `<p class="text-gray-400 text-sm text-center">Select types above to see results.</p>`;
+                    strongAgainstDiv.innerHTML = `<p class="text-gray-400 text-sm text-center">Select types above to see results.</p>`;
+                    unknownMatchupsResult.hidden = true;
+                    return;
+                }
+
+                // We'll build sets based on mode:
+                // Offense: selectedMatchupTypes = attacker(s). For each possible defender (targetType),
+                //   multiplier = product over attackers of effectivenessChart[attacker][defender]
+                // Defense: selectedMatchupTypes = defender(s). For each possible attacker (attType),
+                //   multiplier = product over defenders of effectivenessChart[attacker][defender]
+
+                const superEffective = {};   // >1 (left in offense)
+                const ineffective = {};      // <1 but >0 (right in offense)
+                const immune = [];           // ===0 (right in offense)
+
+                const resistant = {};        // <1 but >0 (left in defense)
+                const vulnerable = {};       // >1 (right in defense)
+                const immuneResist = [];     // ===0 (left in defense)
+                const unknownTypes = [];
+
+                if (matchupMode === 'offense') {
+                    // selected are attackers
+                    allTypes.forEach(defender => {
+                        let mult = 1;
+                        let complete = true;
+                        for (const attacker of selectedMatchupTypes) {
+                            const attackerValues = effectivenessChart[attacker] || {};
+                            if (!Object.prototype.hasOwnProperty.call(attackerValues, defender)) {
+                                complete = false;
+                                break;
+                            }
+                            mult *= attackerValues[defender];
+                        }
+                        if (!complete) {
+                            unknownTypes.push(defender);
+                            return;
+                        }
+                        if (mult === 0) {
+                            immune.push(defender);
+                        } else if (mult > 1) {
+                            superEffective[defender] = mult;
+                        } else if (mult < 1) {
+                            ineffective[defender] = mult;
+                        }
+                    });
+
+                    // Render left (super effective)
+                    weakAgainstDiv.innerHTML = '';
+                    const sortedSuper = Object.entries(superEffective).sort(([, a], [, b]) => b - a);
+                    if (sortedSuper.length === 0) {
+                        weakAgainstDiv.innerHTML = `<p class="text-gray-400 text-sm text-center">No types are super effective.</p>`;
+                    } else {
+                        sortedSuper.forEach(([type, mult]) => {
+                            const multText = formatMult(mult);
+                            const badge = document.createElement('div');
+                            badge.className = `relative px-4 py-2 rounded-full text-sm font-bold text-white transition-all duration-150 transform hover:scale-105 ${typeColors[type] || 'bg-gray-500'} flex items-center justify-center`;
+                            badge.innerHTML = `
+                                <span>${type}</span>
+                                <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-green-600 rounded-full px-2 py-0.5 text-xs font-bold">${multText}</span>
+                            `;
+                            weakAgainstDiv.appendChild(badge);
+                        });
+                    }
+
+                    // Render right (ineffective + immune)
+                    strongAgainstDiv.innerHTML = '';
+                    // show immunities first (clear visual)
+                    if (immune.length > 0) {
+                        immune.forEach(type => {
+                            const badge = document.createElement('div');
+                            badge.className = `relative px-4 py-2 rounded-full text-sm font-bold text-white transition-all duration-150 transform hover:scale-105 bg-gray-600 border border-gray-500 flex items-center justify-center`;
+                            badge.innerHTML = `
+                                <span>${type}</span>
+                                <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-blue-600 rounded-full px-2 py-0.5 text-xs font-bold">Immune</span>
+                            `;
+                            strongAgainstDiv.appendChild(badge);
+                        });
+                    }
+                    const sortedIneff = Object.entries(ineffective).sort(([, a], [, b]) => a - b); // show strongest resistance first (lower multiplier)
+                    if (sortedIneff.length === 0 && immune.length === 0) {
+                        strongAgainstDiv.innerHTML = `<p class="text-gray-400 text-sm text-center">No major ineffectiveness found.</p>`;
+                    } else {
+                        sortedIneff.forEach(([type, mult]) => {
+                            const multText = formatMult(mult);
+                            const badge = document.createElement('div');
+                            badge.className = `px-4 py-2 rounded-full text-sm font-bold text-white transition-all duration-150 transform hover:scale-105 ${typeColors[type] || 'bg-gray-500'} flex items-center justify-center`;
+                            badge.innerHTML = `
+                                <span>${type}</span>
+                                <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-amber-600 rounded-full px-2 py-0.5 text-xs font-bold">${multText}</span>
+                            `;
+                            strongAgainstDiv.appendChild(badge);
+                        });
+                    }
+                } else {
+                    // Defense mode: selected are defenders; evaluate possible attackers
+                    allTypes.forEach(attacker => {
+                        let mult = 1;
+                        let complete = true;
+                        for (const defender of selectedMatchupTypes) {
+                            const attackerValues = effectivenessChart[attacker] || {};
+                            if (!Object.prototype.hasOwnProperty.call(attackerValues, defender)) {
+                                complete = false;
+                                break;
+                            }
+                            mult *= attackerValues[defender];
+                        }
+                        if (!complete) {
+                            unknownTypes.push(attacker);
+                            return;
+                        }
+                        if (mult === 0) {
+                            immuneResist.push(attacker); // attackers that do 0 to this defender -> defender is immune/resistant
+                        } else if (mult > 1) {
+                            vulnerable[attacker] = mult; // attacker does >1 -> defender vulnerable to that attacker
+                        } else if (mult < 1) {
+                            resistant[attacker] = mult; // attacker does <1 -> defender resists that attacker
+                        }
+                    });
+
+                    // Render left (Resistant To) => attackers that do <1 or 0 (immune)
+                    weakAgainstDiv.innerHTML = '';
+                    if (immuneResist.length > 0) {
+                        immuneResist.forEach(type => {
+                            const badge = document.createElement('div');
+                            badge.className = `relative px-4 py-2 rounded-full text-sm font-bold text-white transition-all duration-150 transform hover:scale-105 bg-gray-600 border border-gray-500 flex items-center justify-center`;
+                            badge.innerHTML = `
+                                <span>${type}</span>
+                                <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-blue-600 rounded-full px-2 py-0.5 text-xs font-bold">Immune</span>
+                            `;
+                            weakAgainstDiv.appendChild(badge);
+                        });
+                    }
+                    const sortedResist = Object.entries(resistant).sort(([, a], [, b]) => a - b); // smaller multiplier = stronger resistance
+                    if (sortedResist.length === 0 && immuneResist.length === 0) {
+                        weakAgainstDiv.innerHTML = `<p class="text-gray-400 text-sm text-center">No notable resistances found.</p>`;
+                    } else {
+                        sortedResist.forEach(([type, mult]) => {
+                            const multText = formatMult(mult);
+                            const badge = document.createElement('div');
+                            badge.className = `px-4 py-2 rounded-full text-sm font-bold text-white transition-all duration-150 transform hover:scale-105 ${typeColors[type] || 'bg-gray-500'} flex items-center justify-center`;
+                            badge.innerHTML = `
+                                <span>${type}</span>
+                                <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-green-600 rounded-full px-2 py-0.5 text-xs font-bold">${multText}</span>
+                            `;
+                            weakAgainstDiv.appendChild(badge);
+                        });
+                    }
+
+                    // Render right (Vulnerable To) => attackers that do >1
+                    strongAgainstDiv.innerHTML = '';
+                    const sortedVuln = Object.entries(vulnerable).sort(([, a], [, b]) => b - a); // biggest danger first
+                    if (sortedVuln.length === 0) {
+                        strongAgainstDiv.innerHTML = `<p class="text-gray-400 text-sm text-center">No notable vulnerabilities found.</p>`;
+                    } else {
+                        sortedVuln.forEach(([type, mult]) => {
+                            const multText = formatMult(mult);
+                            const badge = document.createElement('div');
+                            badge.className = `relative px-4 py-2 rounded-full text-sm font-bold text-white transition-all duration-150 transform hover:scale-105 ${typeColors[type] || 'bg-gray-500'} flex items-center justify-center`;
+                            badge.innerHTML = `
+                                <span>${type}</span>
+                                <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-red-600 rounded-full px-2 py-0.5 text-xs font-bold">${multText}</span>
+                            `;
+                            strongAgainstDiv.appendChild(badge);
+                        });
+                    }
+                }
+                renderUnknownMatchups(unknownTypes, matchupMode === 'offense' ? 'defending' : 'attacking');
+            };
+
+            // Sidebar functions and chart rendering
+            let myRadarChart;
+
+            const showAnimonDetails = (animon) => {
+                sidebarName.textContent = animon.name;
+                sidebarRef.textContent = `REF: ${animon.ref}`;
+                renderImageSlot(sidebarArtwork, animon.image, 'ARTWORK SPACE', 'No approved image added', `${animon.name} artwork`);
+                
+                sidebarTypes.innerHTML = '';
+                animon.types.forEach(type => {
+                    const badge = document.createElement('span');
+                    badge.className = `px-3 py-1 rounded-full text-xs font-semibold text-white ${typeColors[type]}`;
+                    badge.textContent = type;
+                    sidebarTypes.appendChild(badge);
+                });
+                
+                sidebarNotes.textContent = animon.notes || "No notes available.";
+                sidebarDrops.innerHTML = '';
+                const recordedDrops = itemIdsByAnimonId.get(animon.id) || [];
+                if (recordedDrops.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.className = 'text-gray-400 text-sm';
+                    empty.textContent = 'No item drops are recorded for this Animon.';
+                    sidebarDrops.appendChild(empty);
+                } else {
+                    recordedDrops.forEach(itemId => {
+                        const item = itemEntries.get(itemId);
+                        const button = document.createElement('button');
+                        button.className = 'detail-item-link';
+                        button.type = 'button';
+                        button.dataset.itemKey = item.id;
+                        button.textContent = item.name;
+                        sidebarDrops.appendChild(button);
+                    });
+                }
+
+                if (myRadarChart) {
+                    myRadarChart.destroy();
+                }
+
+                const stats = animon.stats;
+                const chartData = {
+                    labels: ['HP', 'ATK', 'DEF', 'SPATK', 'SPDEF', 'SPD'],
+                    datasets: [{
+                        label: 'Base Stats',
+                        data: [stats.hp, stats.atk, stats.def, stats.spatk, stats.spdef, stats.spd],
+                        backgroundColor: 'rgba(59, 130, 246, 0.4)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)',
+                    }]
+                };
+
+                const chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(156, 163, 175, 0.5)'
+                            },
+                            grid: {
+                                color: 'rgba(156, 163, 175, 0.5)'
+                            },
+                            pointLabels: {
+                                color: '#c9d1d9',
+                                font: {
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                display: false,
+                                maxTicksLimit: 5,
+                            },
+                            min: 0,
+                            max: 150
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: {
+                            color: '#c9d1d9',
+                            font: { weight: 'bold' },
+                            formatter: (value) => value
+                        }
+                    },
+                    elements: { line: { borderWidth: 2 }, point: { radius: 4, borderWidth: 2 } }
+                };
+
+                myRadarChart = new Chart(statsCanvas, {
+                    type: 'radar',
+                    data: chartData,
+                    options: chartOptions,
+                    plugins: [ChartDataLabels]
+                });
+
+                // open overlay
+                animonSidebar.classList.add('open');
+            };
+
+            const switchView = (viewId) => {
+                const target = document.getElementById(viewId);
+                if (!target || !target.classList.contains('hub-view')) return;
+                const previousView = document.querySelector('.hub-view:not(.hidden)');
+                document.querySelectorAll('.hub-view').forEach(view => {
+                    view.classList.toggle('hidden', view.id !== viewId);
+                });
+
+                document.querySelectorAll('.hub-nav [data-view]').forEach(button => {
+                    const isActive = button.dataset.view === viewId;
+                    button.classList.toggle('is-active', isActive);
+                    if (isActive) {
+                        button.setAttribute('aria-current', 'page');
+                    } else {
+                        button.removeAttribute('aria-current');
+                    }
+                });
+
+                const titles = {
+                    homeView: 'Home',
+                    mainView: 'Animon',
+                    locationsView: 'Locations',
+                    itemsView: 'Items',
+                    matchupsView: 'Type Chart',
+                    toolsView: 'Tools'
+                };
+                document.title = `Animon Hub | ${titles[viewId] || 'Home'}`;
+
+                if (viewId === 'matchupsView') {
+                    renderTypeButtons();
+                    renderSelectedTypes();
+                    updateToggleUI();
+                    calculateMatchups();
+                } else if (viewId === 'mainView' && previousView && previousView.id === 'matchupsView') {
+                    selectedMatchupTypes = [];
+                    renderTypeButtons();
+                    renderSelectedTypes();
+                    calculateMatchups();
+                }
+            };
+
+            // Close behavior
+            closeSidebarBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                animonSidebar.classList.remove('open');
+            });
+
+            // Add event listeners for filters and search
+            searchInput.addEventListener('input', updateTableDisplay);
+            filterTypes.addEventListener('change', updateTableDisplay);
+            filterLocation.addEventListener('change', updateTableDisplay);
+            filterTvsGiven.addEventListener('change', updateTableDisplay);
+            sortStats.addEventListener('change', updateTableDisplay);
+            tableModeBtn.addEventListener('click', () => setAnimonLayout('table'));
+            cardModeBtn.addEventListener('click', () => setAnimonLayout('cards'));
+            sortRefBtn.addEventListener('click', () => {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                currentStatSort = '';
+                sortStats.value = '';
+                updateTableDisplay();
+            });
+
+            document.addEventListener('click', event => {
+                const viewButton = event.target.closest('[data-view]');
+                if (!viewButton) return;
+                event.preventDefault();
+                switchView(viewButton.dataset.view);
+            });
+
+            homeSearchInput.addEventListener('input', renderHomeSearchResults);
+            homeSearchInput.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    const firstResult = homeSearchResults.querySelector('button[data-search-kind]');
+                    if (firstResult) firstResult.click();
+                } else if (event.key === 'Escape') {
+                    homeSearchResults.hidden = true;
+                }
+            });
+
+            homeSearchResults.addEventListener('click', event => {
+                const result = event.target.closest('button[data-search-kind]');
+                if (!result) return;
+                event.stopPropagation();
+                homeSearchResults.hidden = true;
+                homeSearchInput.value = result.querySelector('strong').textContent;
+                if (result.dataset.searchKind === 'animon') {
+                    openAnimonById(result.dataset.animonId);
+                } else if (result.dataset.searchKind === 'location') {
+                    renderLocations(result.dataset.locationId);
+                    switchView('locationsView');
+                } else if (result.dataset.searchKind === 'item') {
+                    renderItems(result.dataset.itemKey);
+                    switchView('itemsView');
+                }
+            });
+
+            locationList.addEventListener('click', event => {
+                const button = event.target.closest('button[data-location-id]');
+                if (button) renderLocations(button.dataset.locationId);
+            });
+            locationDetail.addEventListener('click', event => {
+                const button = event.target.closest('button[data-animon-id]');
+                if (button) {
+                    event.stopPropagation();
+                    openAnimonById(button.dataset.animonId);
+                }
+            });
+            itemList.addEventListener('click', event => {
+                const button = event.target.closest('button[data-item-key]');
+                if (button) renderItems(button.dataset.itemKey);
+            });
+            itemDetail.addEventListener('click', event => {
+                const button = event.target.closest('button[data-animon-id]');
+                if (button) {
+                    event.stopPropagation();
+                    openAnimonById(button.dataset.animonId);
+                }
+            });
+            sidebarDrops.addEventListener('click', event => {
+                const button = event.target.closest('button[data-item-key]');
+                if (!button) return;
+                renderItems(button.dataset.itemKey);
+                animonSidebar.classList.remove('open');
+                switchView('itemsView');
+            });
+            
+            typeButtonsContainer.addEventListener('click', (e) => {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const type = button.dataset.type;
+                const index = selectedMatchupTypes.indexOf(type);
+                
+                if (index > -1) {
+                    selectedMatchupTypes.splice(index, 1);
+                } else {
+                    if (selectedMatchupTypes.length < 2) {
+                        selectedMatchupTypes.push(type);
+                    } else {
+                        selectedMatchupTypes.shift();
+                        selectedMatchupTypes.push(type);
+                    }
+                }
+                
+                renderTypeButtons();
+                renderSelectedTypes();
+                calculateMatchups();
+            });
+
+            // Toggle UI management
+            function updateToggleUI() {
+                if (matchupMode === 'offense') {
+                    toggleOffense.classList.add('bg-green-600', 'text-white');
+                    toggleOffense.classList.remove('text-gray-300', 'bg-transparent');
+                    toggleDefense.classList.remove('bg-red-600', 'text-white');
+                    toggleDefense.classList.add('text-gray-300', 'bg-transparent');
+                } else {
+                    toggleDefense.classList.add('bg-red-600', 'text-white');
+                    toggleDefense.classList.remove('text-gray-300', 'bg-transparent');
+                    toggleOffense.classList.remove('bg-green-600', 'text-white');
+                    toggleOffense.classList.add('text-gray-300', 'bg-transparent');
+                }
+            }
+
+            toggleOffense.addEventListener('click', () => {
+                if (matchupMode !== 'offense') {
+                    matchupMode = 'offense';
+                    updateToggleUI();
+                    calculateMatchups();
+                }
+            });
+            toggleDefense.addEventListener('click', () => {
+                if (matchupMode !== 'defense') {
+                    matchupMode = 'defense';
+                    updateToggleUI();
+                    calculateMatchups();
+                }
+            });
+
+            // Close sidebar when clicking outside of it
+            document.body.addEventListener('click', (e) => {
+                if (animonSidebar.classList.contains('open') && !animonSidebar.contains(e.target)) {
+                    animonSidebar.classList.remove('open');
+                }
+            });
+
+            // Prevent click inside sidebar from bubbling
+            animonSidebar.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+
+            // Initial render
+            populateFilters();
+            updateTableDisplay();
+            renderLocations();
+            renderItems();
+            renderTypeMatrix();
+            homeAnimonCount.textContent = String(animonData.length);
+            homeLocationCount.textContent = String(locationEntries.size);
+            homeItemCount.textContent = String(itemEntries.size);
+            animonTotalCount.textContent = String(animonData.length);
+            updateToggleUI(); // set initial toggle appearance
+            switchView('homeView');
+        });
+    </script>
+
+</body>
+</html>

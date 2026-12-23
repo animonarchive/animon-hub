@@ -1,0 +1,44 @@
+[
+  {
+    "id": "loc-goblin-cave",
+    "name": "Goblin Cave",
+    "image": "",
+    "mapImage": "",
+    "description": ""
+  },
+  {
+    "id": "loc-great-plains",
+    "name": "Great Plains",
+    "image": "",
+    "mapImage": "",
+    "description": ""
+  },
+  {
+    "id": "loc-fishing",
+    "name": "Fishing",
+    "image": "",
+    "mapImage": "",
+    "description": ""
+  },
+  {
+    "id": "loc-laboratory",
+    "name": "Laboratory",
+    "image": "",
+    "mapImage": "",
+    "description": ""
+  },
+  {
+    "id": "loc-cave",
+    "name": "Cave",
+    "image": "",
+    "mapImage": "",
+    "description": ""
+  },
+  {
+    "id": "loc-sunburst-valley",
+    "name": "Sunburst Valley",
+    "image": "",
+    "mapImage": "",
+    "description": ""
+  }
+]

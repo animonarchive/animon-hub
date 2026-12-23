@@ -1,0 +1,342 @@
+{
+  "animonLocations": [
+    {
+      "animonId": "an-0014",
+      "locationId": "loc-goblin-cave"
+    },
+    {
+      "animonId": "an-0016",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0017",
+      "locationId": "loc-fishing"
+    },
+    {
+      "animonId": "an-0018",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0020",
+      "locationId": "loc-fishing"
+    },
+    {
+      "animonId": "an-0021",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0022",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0024",
+      "locationId": "loc-laboratory"
+    },
+    {
+      "animonId": "an-0026",
+      "locationId": "loc-laboratory"
+    },
+    {
+      "animonId": "an-0027",
+      "locationId": "loc-cave"
+    },
+    {
+      "animonId": "an-0032",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0033",
+      "locationId": "loc-goblin-cave"
+    },
+    {
+      "animonId": "an-0037",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0042",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0044",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0045",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0046",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0047",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0048",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0049",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0050",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0051",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0052",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0053",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0054",
+      "locationId": "loc-sunburst-valley"
+    },
+    {
+      "animonId": "an-0055",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0056",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0056",
+      "locationId": "loc-fishing"
+    },
+    {
+      "animonId": "an-0057",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0058",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0059",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0060",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0061",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0062",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0063",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0064",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0065",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0065",
+      "locationId": "loc-cave"
+    },
+    {
+      "animonId": "an-0066",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0066",
+      "locationId": "loc-cave"
+    },
+    {
+      "animonId": "an-0067",
+      "locationId": "loc-fishing"
+    },
+    {
+      "animonId": "an-0068",
+      "locationId": "loc-fishing"
+    },
+    {
+      "animonId": "an-0069",
+      "locationId": "loc-cave"
+    },
+    {
+      "animonId": "an-0070",
+      "locationId": "loc-fishing"
+    },
+    {
+      "animonId": "an-0071",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0072",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0073",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0073",
+      "locationId": "loc-laboratory"
+    },
+    {
+      "animonId": "an-0074",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0075",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0076",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0077",
+      "locationId": "loc-great-plains"
+    },
+    {
+      "animonId": "an-0079",
+      "locationId": "loc-laboratory"
+    }
+  ],
+  "animonItemDrops": [
+    {
+      "animonId": "an-0018",
+      "itemId": "item-imperfect-cells"
+    },
+    {
+      "animonId": "an-0037",
+      "itemId": "item-plain-cloth"
+    },
+    {
+      "animonId": "an-0037",
+      "itemId": "item-stone-slab"
+    },
+    {
+      "animonId": "an-0037",
+      "itemId": "item-pure-sphere"
+    },
+    {
+      "animonId": "an-0044",
+      "itemId": "item-plain-cloth"
+    },
+    {
+      "animonId": "an-0044",
+      "itemId": "item-stone-slab"
+    },
+    {
+      "animonId": "an-0044",
+      "itemId": "item-pure-sphere"
+    },
+    {
+      "animonId": "an-0045",
+      "itemId": "item-aqua-gem"
+    },
+    {
+      "animonId": "an-0045",
+      "itemId": "item-tide-crystal"
+    },
+    {
+      "animonId": "an-0045",
+      "itemId": "item-king-s-pincer"
+    },
+    {
+      "animonId": "an-0048",
+      "itemId": "item-breeze-feather"
+    },
+    {
+      "animonId": "an-0051",
+      "itemId": "item-ignite-gem"
+    },
+    {
+      "animonId": "an-0051",
+      "itemId": "item-scorching-crystal"
+    },
+    {
+      "animonId": "an-0051",
+      "itemId": "item-magma-crystal"
+    },
+    {
+      "animonId": "an-0053",
+      "itemId": "item-breeze-feather"
+    },
+    {
+      "animonId": "an-0053",
+      "itemId": "item-storm-crystal"
+    },
+    {
+      "animonId": "an-0053",
+      "itemId": "item-tempest-quills"
+    },
+    {
+      "animonId": "an-0057",
+      "itemId": "item-warriors-essense"
+    },
+    {
+      "animonId": "an-0058",
+      "itemId": "item-warriors-essense"
+    },
+    {
+      "animonId": "an-0059",
+      "itemId": "item-warriors-essense"
+    },
+    {
+      "animonId": "an-0062",
+      "itemId": "item-spark-gem"
+    },
+    {
+      "animonId": "an-0062",
+      "itemId": "item-storm-crystal-ldr"
+    },
+    {
+      "animonId": "an-0066",
+      "itemId": "item-verdant-springs"
+    },
+    {
+      "animonId": "an-0066",
+      "itemId": "item-lush-foliage"
+    },
+    {
+      "animonId": "an-0066",
+      "itemId": "item-radiant-blossom"
+    },
+    {
+      "animonId": "an-0069",
+      "itemId": "item-ignite-gem"
+    },
+    {
+      "animonId": "an-0069",
+      "itemId": "item-scorching-crystal"
+    },
+    {
+      "animonId": "an-0069",
+      "itemId": "item-magma-crystal"
+    },
+    {
+      "animonId": "an-0071",
+      "itemId": "item-warriors-essense"
+    },
+    {
+      "animonId": "an-0072",
+      "itemId": "item-mind-thread"
+    },
+    {
+      "animonId": "an-0072",
+      "itemId": "item-enchanted-fabric"
+    }
+  ]
+}

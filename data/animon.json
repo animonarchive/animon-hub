@@ -1,0 +1,1832 @@
+[
+  {
+    "ref": 75,
+    "name": "Yoshi",
+    "types": [
+      "Fighting",
+      "Fire"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 85,
+      "spd": 103,
+      "atk": 125,
+      "def": 75,
+      "spatk": 80,
+      "spdef": 75,
+      "total": 543
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0001",
+    "image": ""
+  },
+  {
+    "ref": 76,
+    "name": "Whitestache",
+    "types": [
+      "Fighting",
+      "Earth"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 100,
+      "spd": 50,
+      "atk": 115,
+      "def": 70,
+      "spatk": 80,
+      "spdef": 68,
+      "total": 483
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0002",
+    "image": ""
+  },
+  {
+    "ref": 27.02,
+    "name": "Super Gocu (Evo)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 63,
+      "spd": 90,
+      "atk": 93,
+      "def": 54,
+      "spatk": 82,
+      "spdef": 51,
+      "total": 433
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0003",
+    "image": ""
+  },
+  {
+    "ref": 26.01,
+    "name": "Super Vegetable (Evo)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "N/A",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 67,
+      "spd": 90,
+      "atk": 72,
+      "def": 58,
+      "spatk": 90,
+      "spdef": 57,
+      "total": 434
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0004",
+    "image": ""
+  },
+  {
+    "ref": 42.01,
+    "name": "Karate Whale-Shark (Evo)",
+    "types": [
+      "Water",
+      "Fighting"
+    ],
+    "location": "N/A",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 75,
+      "spd": 62,
+      "atk": 95,
+      "def": 62,
+      "spatk": 60,
+      "spdef": 51,
+      "total": 405
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0005",
+    "image": ""
+  },
+  {
+    "ref": 34.01,
+    "name": "Tankuki Ganra (Evo)",
+    "types": [
+      "Earth",
+      "Demon"
+    ],
+    "location": "N/A",
+    "tvsGiven": "DEF",
+    "stats": {
+      "hp": 65,
+      "spd": 48,
+      "atk": 46,
+      "def": 94,
+      "spatk": 81,
+      "spdef": 65,
+      "total": 399
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0006",
+    "image": ""
+  },
+  {
+    "ref": 27.01,
+    "name": "Gocu (Evo)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 55,
+      "spd": 80,
+      "atk": 80,
+      "def": 50,
+      "spatk": 71,
+      "spdef": 45,
+      "total": 381
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0007",
+    "image": ""
+  },
+  {
+    "ref": 4.01,
+    "name": "Released Isamu (Evo)",
+    "types": [
+      "Soul",
+      "Dark"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 58,
+      "spd": 90,
+      "atk": 82,
+      "def": 47,
+      "spatk": 72,
+      "spdef": 52,
+      "total": 401
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0008",
+    "image": ""
+  },
+  {
+    "ref": 1.01,
+    "name": "TS Ruffy (Evo)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 62,
+      "spd": 70,
+      "atk": 93,
+      "def": 70,
+      "spatk": 38,
+      "spdef": 57,
+      "total": 390
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0009",
+    "image": ""
+  },
+  {
+    "ref": 60.01,
+    "name": "Fire King (Evo)",
+    "types": [
+      "Fire"
+    ],
+    "location": "N/A",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 63,
+      "spd": 76,
+      "atk": 70,
+      "def": 54,
+      "spatk": 70,
+      "spdef": 44,
+      "total": 377
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0010",
+    "image": ""
+  },
+  {
+    "ref": 3.01,
+    "name": "Time Skip Sasken (Evo)",
+    "types": [
+      "Fire",
+      "Lightning"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 58,
+      "spd": 80,
+      "atk": 72,
+      "def": 53,
+      "spatk": 82,
+      "spdef": 55,
+      "total": 400
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0011",
+    "image": ""
+  },
+  {
+    "ref": 2.01,
+    "name": "Super Bojin (Evo)",
+    "types": [
+      "Psychic",
+      "Demon"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 70,
+      "spd": 63,
+      "atk": 42,
+      "def": 61,
+      "spatk": 83,
+      "spdef": 54,
+      "total": 373
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0012",
+    "image": ""
+  },
+  {
+    "ref": 53.01,
+    "name": "Storm Gokidaru (Evo)",
+    "types": [
+      "Fire",
+      "Wind"
+    ],
+    "location": "N/A",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 66,
+      "spd": 63,
+      "atk": 52,
+      "def": 46,
+      "spatk": 77,
+      "spdef": 53,
+      "total": 357
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0013",
+    "image": ""
+  },
+  {
+    "ref": 54.01,
+    "name": "Hobgoblin (Evo)",
+    "types": [
+      "Dark",
+      "Neutral"
+    ],
+    "location": "Goblin Cave",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 55,
+      "spd": 79,
+      "atk": 78,
+      "def": 45,
+      "spatk": 66,
+      "spdef": 44,
+      "total": 367
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0014",
+    "image": ""
+  },
+  {
+    "ref": 21,
+    "name": "Laxon",
+    "types": [
+      "Lightning"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 59,
+      "spd": 80,
+      "atk": 49,
+      "def": 45,
+      "spatk": 70,
+      "spdef": 54,
+      "total": 357
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0015",
+    "image": ""
+  },
+  {
+    "ref": 20,
+    "name": "Wuno",
+    "types": [
+      "Wind"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SPD",
+    "stats": {
+      "hp": 50,
+      "spd": 75,
+      "atk": 37,
+      "def": 47,
+      "spatk": 80,
+      "spdef": 65,
+      "total": 354
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0016",
+    "image": ""
+  },
+  {
+    "ref": 42,
+    "name": "Whale-Shark",
+    "types": [
+      "Water",
+      "Fighting"
+    ],
+    "location": "Fishing",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 64,
+      "spd": 55,
+      "atk": 80,
+      "def": 55,
+      "spatk": 54,
+      "spdef": 45,
+      "total": 353
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0017",
+    "image": ""
+  },
+  {
+    "ref": 59,
+    "name": "Warrior Bug Jr",
+    "types": [
+      "Fighting"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SPD",
+    "stats": {
+      "hp": 52,
+      "spd": 90,
+      "atk": 70,
+      "def": 41,
+      "spatk": 60,
+      "spdef": 39,
+      "total": 352
+    },
+    "itemDrops": [
+      "Imperfect Cells"
+    ],
+    "notes": "",
+    "id": "an-0018",
+    "image": ""
+  },
+  {
+    "ref": 47,
+    "name": "Hired Assasin",
+    "types": [
+      "Dark",
+      "Fighting"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 50,
+      "spd": 80,
+      "atk": 65,
+      "def": 50,
+      "spatk": 63,
+      "spdef": 43,
+      "total": 351
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0019",
+    "image": ""
+  },
+  {
+    "ref": 43,
+    "name": "Mist Sharkada",
+    "types": [
+      "Water"
+    ],
+    "location": "Fishing",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 60,
+      "spd": 60,
+      "atk": 80,
+      "def": 45,
+      "spatk": 60,
+      "spdef": 45,
+      "total": 350
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0020",
+    "image": ""
+  },
+  {
+    "ref": 8.01,
+    "name": "Teen Battle Wolf (Evo)",
+    "types": [
+      "Beast"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 54,
+      "spd": 90,
+      "atk": 85,
+      "def": 44,
+      "spatk": 36,
+      "spdef": 40,
+      "total": 349
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0021",
+    "image": ""
+  },
+  {
+    "ref": 49.01,
+    "name": "Cow Man (Evo)",
+    "types": [
+      "Lightning",
+      "Neutral"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 51,
+      "spd": 62,
+      "atk": 50,
+      "def": 40,
+      "spatk": 82,
+      "spdef": 60,
+      "total": 345
+    },
+    "itemDrops": [],
+    "notes": "After cave",
+    "id": "an-0022",
+    "image": ""
+  },
+  {
+    "ref": 18.01,
+    "name": "TS Zoko (Evo)",
+    "types": [
+      "Wind"
+    ],
+    "location": "N/A",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 53,
+      "spd": 70,
+      "atk": 60,
+      "def": 50,
+      "spatk": 61,
+      "spdef": 47,
+      "total": 341
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0023",
+    "image": ""
+  },
+  {
+    "ref": 15,
+    "name": "Pickle Jr",
+    "types": [
+      "Demon",
+      "Nature"
+    ],
+    "location": "Laboratory",
+    "tvsGiven": "SPATK, ATK",
+    "stats": {
+      "hp": 57,
+      "spd": 59,
+      "atk": 53,
+      "def": 45,
+      "spatk": 85,
+      "spdef": 41,
+      "total": 340
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0024",
+    "image": ""
+  },
+  {
+    "ref": 11.01,
+    "name": "Big Nose (Evo)",
+    "types": [
+      "Fire",
+      "Neutral"
+    ],
+    "location": "N/A",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 64,
+      "spd": 60,
+      "atk": 39,
+      "def": 39,
+      "spatk": 90,
+      "spdef": 44,
+      "total": 336
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0025",
+    "image": ""
+  },
+  {
+    "ref": 32,
+    "name": "Imperfect Warrior Bug",
+    "types": [
+      "Fighting",
+      "Nature"
+    ],
+    "location": "Laboratory",
+    "tvsGiven": "SPATK",
+    "stats": {
+      "hp": 52,
+      "spd": 93,
+      "atk": 57,
+      "def": 51,
+      "spatk": 64,
+      "spdef": 45,
+      "total": 362
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0026",
+    "image": ""
+  },
+  {
+    "ref": 10.01,
+    "name": "Adult Wolfman (Evo)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "Cave",
+    "tvsGiven": "ATK, DEF",
+    "stats": {
+      "hp": 47,
+      "spd": 73,
+      "atk": 63,
+      "def": 44,
+      "spatk": 62,
+      "spdef": 39,
+      "total": 328
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0027",
+    "image": ""
+  },
+  {
+    "ref": 4,
+    "name": "Isamu",
+    "types": [
+      "Neutral"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 45,
+      "spd": 70,
+      "atk": 60,
+      "def": 35,
+      "spatk": 56,
+      "spdef": 56,
+      "total": 322
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0028",
+    "image": ""
+  },
+  {
+    "ref": 29,
+    "name": "Fat Ronin",
+    "types": [
+      "Neutral"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 80,
+      "spd": 45,
+      "atk": 55,
+      "def": 60,
+      "spatk": 38,
+      "spdef": 44,
+      "total": 322
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0029",
+    "image": ""
+  },
+  {
+    "ref": 56,
+    "name": "Chimera",
+    "types": [
+      "Beast"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 50,
+      "spd": 67,
+      "atk": 65,
+      "def": 52,
+      "spatk": 44,
+      "spdef": 43,
+      "total": 321
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0030",
+    "image": ""
+  },
+  {
+    "ref": 52,
+    "name": "Ice Sculpture",
+    "types": [
+      "Ice"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 52,
+      "spd": 60,
+      "atk": 52,
+      "def": 40,
+      "spatk": 65,
+      "spdef": 44,
+      "total": 313
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0031",
+    "image": ""
+  },
+  {
+    "ref": 27.01,
+    "name": "Kid Gocu",
+    "types": [
+      "Fighting",
+      "Beast"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SPD",
+    "stats": {
+      "hp": 49,
+      "spd": 68,
+      "atk": 65,
+      "def": 45,
+      "spatk": 52,
+      "spdef": 33,
+      "total": 312
+    },
+    "itemDrops": [],
+    "notes": "Grass patch next to Corinna's Tower",
+    "id": "an-0032",
+    "image": ""
+  },
+  {
+    "ref": 54,
+    "name": "Goblin",
+    "types": [
+      "Neutral"
+    ],
+    "location": "Goblin Cave",
+    "tvsGiven": "ATK, DEF",
+    "stats": {
+      "hp": 47,
+      "spd": 67,
+      "atk": 64,
+      "def": 39,
+      "spatk": 55,
+      "spdef": 32,
+      "total": 304
+    },
+    "itemDrops": [],
+    "notes": "Goblin Cave",
+    "id": "an-0033",
+    "image": ""
+  },
+  {
+    "ref": 7.01,
+    "name": "Lt Hero (Evo)",
+    "types": [
+      "Water"
+    ],
+    "location": "N/A",
+    "tvsGiven": "DEF",
+    "stats": {
+      "hp": 56,
+      "spd": 70,
+      "atk": 51,
+      "def": 39,
+      "spatk": 41,
+      "spdef": 45,
+      "total": 302
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0034",
+    "image": ""
+  },
+  {
+    "ref": 2,
+    "name": "Mystic Bojin",
+    "types": [
+      "Psychic"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 55,
+      "spd": 45,
+      "atk": 37,
+      "def": 52,
+      "spatk": 65,
+      "spdef": 46,
+      "total": 300
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0035",
+    "image": ""
+  },
+  {
+    "ref": 3,
+    "name": "Sasken",
+    "types": [
+      "Fire"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 40,
+      "spd": 60,
+      "atk": 52,
+      "def": 43,
+      "spatk": 60,
+      "spdef": 45,
+      "total": 300
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0036",
+    "image": ""
+  },
+  {
+    "ref": 16,
+    "name": "Kaiyuki",
+    "types": [
+      "Demon"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 52,
+      "spd": 70,
+      "atk": 70,
+      "def": 42,
+      "spatk": 39,
+      "spdef": 39,
+      "total": 312
+    },
+    "itemDrops": [
+      "Plain Cloth",
+      "Stone Slab",
+      "Pure Sphere"
+    ],
+    "notes": "Last grass patch before Capsule City",
+    "id": "an-0037",
+    "image": ""
+  },
+  {
+    "ref": 17,
+    "name": "Green Head",
+    "types": [
+      "Neutral"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 40,
+      "spd": 65,
+      "atk": 20,
+      "def": 39,
+      "spatk": 30,
+      "spdef": 25,
+      "total": 219
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0038",
+    "image": ""
+  },
+  {
+    "ref": 48,
+    "name": "Hired Spy",
+    "types": [
+      "Dark"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 50,
+      "spd": 74,
+      "atk": 52,
+      "def": 53,
+      "spatk": 60,
+      "spdef": 51,
+      "total": 340
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0039",
+    "image": ""
+  },
+  {
+    "ref": 56.01,
+    "name": "Mutated Chimera",
+    "types": [
+      "Beast"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 64,
+      "spd": 79,
+      "atk": 77,
+      "def": 58,
+      "spatk": 53,
+      "spdef": 48,
+      "total": 379
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0040",
+    "image": ""
+  },
+  {
+    "ref": 73,
+    "name": "Fedora",
+    "types": [
+      "Earth",
+      "Dark"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 65,
+      "spd": 60,
+      "atk": 56,
+      "def": 110,
+      "spatk": 70,
+      "spdef": 85,
+      "total": 446
+    },
+    "itemDrops": [],
+    "notes": "Palace Boss Fight Animon",
+    "id": "an-0041",
+    "image": ""
+  },
+  {
+    "ref": 81,
+    "name": "Alligator (Event)",
+    "types": [
+      "Earth"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SPATK",
+    "stats": {
+      "hp": 66,
+      "spd": 73,
+      "atk": 60,
+      "def": 59,
+      "spatk": 85,
+      "spdef": 57,
+      "total": 400
+    },
+    "itemDrops": [],
+    "notes": "Palace Boss Fight Animon, found in Great Plains during a sandstorm",
+    "id": "an-0042",
+    "image": ""
+  },
+  {
+    "ref": 78,
+    "name": "Master Swordsman",
+    "types": [
+      "Dark"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 62,
+      "spd": 80,
+      "atk": 110,
+      "def": 60,
+      "spatk": 75,
+      "spdef": 49,
+      "total": 436
+    },
+    "itemDrops": [],
+    "notes": "Ryuma NPC Fight Animon",
+    "id": "an-0043",
+    "image": ""
+  },
+  {
+    "ref": 5,
+    "name": "Bandit",
+    "types": [
+      "Neutral"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 40,
+      "spd": 45,
+      "atk": 58,
+      "def": 35,
+      "spatk": 42,
+      "spdef": 30,
+      "total": 250
+    },
+    "itemDrops": [
+      "Plain Cloth",
+      "Stone Slab",
+      "Pure Sphere"
+    ],
+    "notes": "",
+    "id": "an-0044",
+    "image": ""
+  },
+  {
+    "ref": 6,
+    "name": "Cadet",
+    "types": [
+      "Neutral"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "HP",
+    "stats": {
+      "hp": 35,
+      "spd": 45,
+      "atk": 50,
+      "def": 35,
+      "spatk": 50,
+      "spdef": 35,
+      "total": 250
+    },
+    "itemDrops": [
+      "Aqua Gem",
+      "Tide Crystal",
+      "King's Pincer"
+    ],
+    "notes": "",
+    "id": "an-0045",
+    "image": ""
+  },
+  {
+    "ref": 7,
+    "name": "Kid Hero",
+    "types": [
+      "Water"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "DEF",
+    "stats": {
+      "hp": 42,
+      "spd": 50,
+      "atk": 27,
+      "def": 32,
+      "spatk": 25,
+      "spdef": 34,
+      "total": 210
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0046",
+    "image": ""
+  },
+  {
+    "ref": 8,
+    "name": "Battle Wolf",
+    "types": [
+      "Beast"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 35,
+      "spd": 70,
+      "atk": 62,
+      "def": 33,
+      "spatk": 25,
+      "spdef": 28,
+      "total": 253
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0047",
+    "image": ""
+  },
+  {
+    "ref": 9,
+    "name": "Joyful",
+    "types": [
+      "Wind"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "SPD",
+    "stats": {
+      "hp": 35,
+      "spd": 70,
+      "atk": 25,
+      "def": 35,
+      "spatk": 50,
+      "spdef": 35,
+      "total": 250
+    },
+    "itemDrops": [
+      "Breeze Feather"
+    ],
+    "notes": "",
+    "id": "an-0048",
+    "image": ""
+  },
+  {
+    "ref": 10,
+    "name": "Teen Wolfman",
+    "types": [
+      "Fighting"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK, DEF",
+    "stats": {
+      "hp": 47,
+      "spd": 51,
+      "atk": 53,
+      "def": 35,
+      "spatk": 49,
+      "spdef": 30,
+      "total": 265
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0049",
+    "image": ""
+  },
+  {
+    "ref": 11,
+    "name": "Sniper",
+    "types": [
+      "Neutral"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 35,
+      "spd": 45,
+      "atk": 27,
+      "def": 29,
+      "spatk": 60,
+      "spdef": 33,
+      "total": 229
+    },
+    "itemDrops": [],
+    "notes": "Grass patch by Trainer Molly",
+    "id": "an-0050",
+    "image": ""
+  },
+  {
+    "ref": 12,
+    "name": "Secret Ninja",
+    "types": [
+      "Fire"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "SPD",
+    "stats": {
+      "hp": 42,
+      "spd": 66,
+      "atk": 50,
+      "def": 34,
+      "spatk": 46,
+      "spdef": 34,
+      "total": 272
+    },
+    "itemDrops": [
+      "Ignite Gem",
+      "Scorching Crystal",
+      "Magma Crystal"
+    ],
+    "notes": "Grass by Bandit King Lucas",
+    "id": "an-0051",
+    "image": ""
+  },
+  {
+    "ref": 13,
+    "name": "Ramen (Event)",
+    "types": [
+      "Wind"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK, SPD",
+    "stats": {
+      "hp": 45,
+      "spd": 65,
+      "atk": 75,
+      "def": 40,
+      "spatk": 48,
+      "spdef": 40,
+      "total": 313
+    },
+    "itemDrops": [],
+    "notes": "Grass by Bandit King Lucas during Shinobi Event",
+    "id": "an-0052",
+    "image": ""
+  },
+  {
+    "ref": 18,
+    "name": "PTS Zoko",
+    "types": [
+      "Wind"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 41,
+      "spd": 60,
+      "atk": 64,
+      "def": 41,
+      "spatk": 49,
+      "spdef": 37,
+      "total": 292
+    },
+    "itemDrops": [
+      "Breeze Feather",
+      "Storm Crystal",
+      "Tempest Quills"
+    ],
+    "notes": "",
+    "id": "an-0053",
+    "image": ""
+  },
+  {
+    "ref": 19,
+    "name": "Axe Man",
+    "types": [
+      "Earth"
+    ],
+    "location": "Sunburst Valley",
+    "tvsGiven": "ATK, DEF",
+    "stats": {
+      "hp": 42,
+      "spd": 45,
+      "atk": 70,
+      "def": 43,
+      "spatk": 35,
+      "spdef": 35,
+      "total": 270
+    },
+    "itemDrops": [],
+    "notes": "Grass by Marine Crate NPC",
+    "id": "an-0054",
+    "image": ""
+  },
+  {
+    "ref": 5.01,
+    "name": "Strong Bandit (Evo)",
+    "types": [
+      "Dark"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 59,
+      "spd": 61,
+      "atk": 70,
+      "def": 44,
+      "spatk": 59,
+      "spdef": 39,
+      "total": 332
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0055",
+    "image": ""
+  },
+  {
+    "ref": 6.01,
+    "name": "Navy Captian (Evo)",
+    "types": [
+      "Water"
+    ],
+    "location": "Great Plains/Fishing",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 45,
+      "spd": 75,
+      "atk": 65,
+      "def": 45,
+      "spatk": 65,
+      "spdef": 45,
+      "total": 340
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0056",
+    "image": ""
+  },
+  {
+    "ref": 24,
+    "name": "Monkey Warrior (Event)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 57,
+      "spd": 75,
+      "atk": 70,
+      "def": 52,
+      "spatk": 70,
+      "spdef": 46,
+      "total": 370
+    },
+    "itemDrops": [
+      "Warriors Essense"
+    ],
+    "notes": "",
+    "id": "an-0057",
+    "image": ""
+  },
+  {
+    "ref": 26,
+    "name": "Vegetable (Event)",
+    "types": [
+      "Fighting"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK, DEF",
+    "stats": {
+      "hp": 52,
+      "spd": 80,
+      "atk": 60,
+      "def": 51,
+      "spatk": 82,
+      "spdef": 51,
+      "total": 376
+    },
+    "itemDrops": [
+      "Warriors Essense"
+    ],
+    "notes": "",
+    "id": "an-0058",
+    "image": ""
+  },
+  {
+    "ref": 79,
+    "name": "Bald Warrior (Event)",
+    "types": [
+      "Dark",
+      "Fighting"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 63,
+      "spd": 75,
+      "atk": 75,
+      "def": 50,
+      "spatk": 62,
+      "spdef": 41,
+      "total": 366
+    },
+    "itemDrops": [
+      "Warriors Essense"
+    ],
+    "notes": "",
+    "id": "an-0059",
+    "image": ""
+  },
+  {
+    "ref": 33,
+    "name": "Boulder Li",
+    "types": [
+      "Fighting"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SPD, ATK",
+    "stats": {
+      "hp": 52,
+      "spd": 80,
+      "atk": 82,
+      "def": 51,
+      "spatk": 39,
+      "spdef": 40,
+      "total": 344
+    },
+    "itemDrops": [],
+    "notes": "First patch by Anicentre station",
+    "id": "an-0060",
+    "image": ""
+  },
+  {
+    "ref": 35,
+    "name": "Nerdy Ronin",
+    "types": [
+      "Neutral"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 50,
+      "spd": 45,
+      "atk": 65,
+      "def": 41,
+      "spatk": 49,
+      "spdef": 50,
+      "total": 300
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0061",
+    "image": ""
+  },
+  {
+    "ref": 49,
+    "name": "Little Cow",
+    "types": [
+      "Lightning"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 40,
+      "spd": 50,
+      "atk": 35,
+      "def": 30,
+      "spatk": 60,
+      "spdef": 35,
+      "total": 250
+    },
+    "itemDrops": [
+      "Spark Gem",
+      "Storm Crystal (LDR)"
+    ],
+    "notes": "Possible higher spawn rate in first bush",
+    "id": "an-0062",
+    "image": ""
+  },
+  {
+    "ref": 53,
+    "name": "Gokidaru",
+    "types": [
+      "Fire"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 57,
+      "spd": 59,
+      "atk": 47,
+      "def": 40,
+      "spatk": 65,
+      "spdef": 44,
+      "total": 312
+    },
+    "itemDrops": [],
+    "notes": "Last patch before Cave",
+    "id": "an-0063",
+    "image": ""
+  },
+  {
+    "ref": 60,
+    "name": "Fire Prince",
+    "types": [
+      "Fire"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 49,
+      "spd": 62,
+      "atk": 54,
+      "def": 42,
+      "spatk": 44,
+      "spdef": 35,
+      "total": 286
+    },
+    "itemDrops": [],
+    "notes": "Last 3 patches before Cave",
+    "id": "an-0064",
+    "image": ""
+  },
+  {
+    "ref": 14,
+    "name": "Dinosaur",
+    "types": [
+      "Beast"
+    ],
+    "location": "Great Plains/Cave",
+    "tvsGiven": "HP",
+    "stats": {
+      "hp": 45,
+      "spd": 46,
+      "atk": 65,
+      "def": 60,
+      "spatk": 35,
+      "spdef": 29,
+      "total": 280
+    },
+    "itemDrops": [],
+    "notes": "Last patch before Cave & in Cave",
+    "id": "an-0065",
+    "image": ""
+  },
+  {
+    "ref": 28,
+    "name": "Green Alien",
+    "types": [
+      "Nature"
+    ],
+    "location": "Great Plains/Cave",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 52,
+      "spd": 75,
+      "atk": 63,
+      "def": 43,
+      "spatk": 70,
+      "spdef": 39,
+      "total": 342
+    },
+    "itemDrops": [
+      "Verdant Springs",
+      "Lush Foliage",
+      "Radiant Blossom"
+    ],
+    "notes": "",
+    "id": "an-0066",
+    "image": ""
+  },
+  {
+    "ref": 40,
+    "name": "Fishman",
+    "types": [
+      "Water"
+    ],
+    "location": "Fishing",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 45,
+      "spd": 50,
+      "atk": 60,
+      "def": 39,
+      "spatk": 40,
+      "spdef": 35,
+      "total": 269
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0067",
+    "image": ""
+  },
+  {
+    "ref": 44,
+    "name": "Water Goddess",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "location": "Fishing",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 55,
+      "spd": 50,
+      "atk": 27,
+      "def": 35,
+      "spatk": 60,
+      "spdef": 48,
+      "total": 275
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0068",
+    "image": ""
+  },
+  {
+    "ref": 45,
+    "name": "Bomb Man",
+    "types": [
+      "Fire"
+    ],
+    "location": "Cave",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 59,
+      "spd": 64,
+      "atk": 67,
+      "def": 49,
+      "spatk": 54,
+      "spdef": 40,
+      "total": 333
+    },
+    "itemDrops": [
+      "Ignite Gem",
+      "Scorching Crystal",
+      "Magma Crystal"
+    ],
+    "notes": "",
+    "id": "an-0069",
+    "image": ""
+  },
+  {
+    "ref": 50,
+    "name": "Water Mage",
+    "types": [
+      "Water"
+    ],
+    "location": "Fishing",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 52,
+      "spd": 50,
+      "atk": 49,
+      "def": 40,
+      "spatk": 70,
+      "spdef": 60,
+      "total": 321
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0070",
+    "image": ""
+  },
+  {
+    "ref": 23,
+    "name": "Radish",
+    "types": [
+      "Dark",
+      "Fighting"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK",
+    "stats": {
+      "hp": 60,
+      "spd": 75,
+      "atk": 65,
+      "def": 45,
+      "spatk": 75,
+      "spdef": 41,
+      "total": 361
+    },
+    "itemDrops": [
+      "Warriors Essense"
+    ],
+    "notes": "Same patch as Ganra",
+    "id": "an-0071",
+    "image": ""
+  },
+  {
+    "ref": 25,
+    "name": "Alien",
+    "types": [
+      "Psychic",
+      "Neutral"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 48,
+      "spd": 80,
+      "atk": 50,
+      "def": 41,
+      "spatk": 80,
+      "spdef": 50,
+      "total": 349
+    },
+    "itemDrops": [
+      "Mind Thread",
+      "Enchanted Fabric"
+    ],
+    "notes": "",
+    "id": "an-0072",
+    "image": ""
+  },
+  {
+    "ref": 30,
+    "name": "Bulme",
+    "types": [
+      "Neutral"
+    ],
+    "location": "Great Plains/Laboratory",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 46,
+      "spd": 45,
+      "atk": 25,
+      "def": 25,
+      "spatk": 50,
+      "spdef": 52,
+      "total": 243
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0073",
+    "image": ""
+  },
+  {
+    "ref": 31,
+    "name": "Monkey Beast (Event)",
+    "types": [
+      "Beast"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP DEF",
+    "stats": {
+      "hp": 65,
+      "spd": 63,
+      "atk": 80,
+      "def": 65,
+      "spatk": 80,
+      "spdef": 51,
+      "total": 404
+    },
+    "itemDrops": [],
+    "notes": "",
+    "id": "an-0074",
+    "image": ""
+  },
+  {
+    "ref": 34,
+    "name": "Ganra",
+    "types": [
+      "Earth"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "DEF",
+    "stats": {
+      "hp": 51,
+      "spd": 40,
+      "atk": 40,
+      "def": 75,
+      "spatk": 72,
+      "spdef": 60,
+      "total": 338
+    },
+    "itemDrops": [],
+    "notes": "After Cave, grass across 2nd tightrope to the right",
+    "id": "an-0075",
+    "image": ""
+  },
+  {
+    "ref": 55,
+    "name": "Earth Queen",
+    "types": [
+      "Earth"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "ATK, DEF",
+    "stats": {
+      "hp": 59,
+      "spd": 45,
+      "atk": 70,
+      "def": 65,
+      "spatk": 50,
+      "spdef": 49,
+      "total": 338
+    },
+    "itemDrops": [],
+    "notes": "Grass by Monkey Beast Spawn",
+    "id": "an-0076",
+    "image": ""
+  },
+  {
+    "ref": 22,
+    "name": "Rie",
+    "types": [
+      "Fire",
+      "Psychic"
+    ],
+    "location": "Great Plains",
+    "tvsGiven": "SP ATK",
+    "stats": {
+      "hp": 49,
+      "spd": 60,
+      "atk": 35,
+      "def": 38,
+      "spatk": 90,
+      "spdef": 40,
+      "total": 312
+    },
+    "itemDrops": [],
+    "notes": "Grass to the right of Alient Trainer Virell (Under tree)",
+    "id": "an-0077",
+    "image": ""
+  },
+  {
+    "ref": 32.01,
+    "name": "Perfect Warrior Bug",
+    "types": [
+      "Fighting",
+      "Nature"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 62,
+      "spd": 109,
+      "atk": 72,
+      "def": 59,
+      "spatk": 70,
+      "spdef": 50,
+      "total": 422
+    },
+    "itemDrops": [],
+    "notes": "Requires 8 Imperfect Cells, dropped by Green Alien & Warrior Bug",
+    "id": "an-0078",
+    "image": ""
+  },
+  {
+    "ref": 999,
+    "name": "Brorok (Event)",
+    "types": [
+      "Dark",
+      "Fighting"
+    ],
+    "location": "Laboratory",
+    "tvsGiven": "ATK, x5",
+    "stats": {
+      "hp": 49,
+      "spd": 85,
+      "atk": 80,
+      "def": 50,
+      "spatk": 70,
+      "spdef": 45,
+      "total": 379
+    },
+    "itemDrops": [],
+    "notes": "Requires 8 Warrior Essence, dropped by Saiyans",
+    "id": "an-0079",
+    "image": ""
+  },
+  {
+    "ref": 13.01,
+    "name": "TS Ramen",
+    "types": [
+      "Demon"
+    ],
+    "location": "N/A",
+    "tvsGiven": "N/A",
+    "stats": {
+      "hp": 0,
+      "spd": 0,
+      "atk": 0,
+      "def": 0,
+      "spatk": 0,
+      "spdef": 0,
+      "total": 0
+    },
+    "itemDrops": [],
+    "notes": "Reqs 6 Gale feathers, lvl 20, 10 wins",
+    "id": "an-0080",
+    "image": ""
+  }
+]
